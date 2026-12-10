@@ -9,7 +9,7 @@
 
 ## 下载并安装
 
-按[软件下载与 USB 连接](../RTK通用/软件下载与USB连接.md)下载完整 Windows x64 安装包、解压并安装。本文使用 **SwiftWing QGC 0.1.0 build8**。
+按[软件下载与 USB 连接](../RTK通用/软件下载与USB连接.md)下载完整 Windows x64 安装包、解压并安装。原有截图使用 **build8**；本文新增 UART 参数与 USB 固件升级使用 **Windows build12**。
 
 ## USB 连接和选择基站
 
@@ -105,3 +105,8 @@
 * 修改参数后，点 **应用并保存**，等待 **参数已实时生效、保存并读回确认**，再核对实际值。
 
 [![实机差分出口、注入飞控及应用保存入口](../RTK通用/image/实机操作/qgc-rtcm-output-save.png)](../RTK通用/image/实机操作/qgc-rtcm-output-save.png)
+
+## 新增 UART 输出与 USB 升级
+
+- 固件 0.1.27：在 **UART 数据接口（默认关闭）**设 UART_ENABLE=1、UART_BAUD=115200，**应用并保存 → 重新读取**。接线、RTCM 类型及实测示例见[串口输出差分](串口输出差分.md)。
+- QGC B12：在 **RTK USB 固件升级**选择内置或自定义应用镜像；完整步骤见[QGC 固件升级](../RTK通用/QGC固件升级.md)。

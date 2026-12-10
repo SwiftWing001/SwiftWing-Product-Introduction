@@ -14,7 +14,7 @@ extra_css:
 markdown_extensions:
   - sane_lists
 
-# 通用参考保留页面供产品章节引用，不单列导航。
+# 通用参考供产品章节引用，配套软件与固件另列入口。
 not_in_nav: |
   /RTK通用/*.md
 
@@ -30,6 +30,7 @@ nav:
       - 快速上手: SwiftWing_R1_RTK_移动端/快速上手.md
       - 天线安装与天线基线: SwiftWing_R1_RTK_移动端/硬件安装.md
       - QGC地面站参数修改: SwiftWing_R1_RTK_移动端/QGC配置移动端.md
+      - 串口定位、定向与差分接收: SwiftWing_R1_RTK_移动端/串口定位与差分.md
       - 设备网页后台: SwiftWing_R1_RTK_移动端/设备后台参数修改.md
       - PX4飞控参数: SwiftWing_R1_RTK_移动端/PX4飞控参数.md
       - ArduPilot（APM）飞控参数: SwiftWing_R1_RTK_移动端/ArduPilot飞控参数.md
@@ -45,9 +46,13 @@ nav:
       - 设备网页后台: SwiftWing R1-G RTK基站/设备后台参数修改.md
       - 无线输出差分: SwiftWing R1-G RTK基站/Wifi输出差分.md
       - 有线USB与地面站输出差分: SwiftWing R1-G RTK基站/USB与地面站输出差分.md
+      - 串口输出RTCM差分: SwiftWing R1-G RTK基站/串口输出差分.md
       - 基站模式与参数: SwiftWing R1-G RTK基站/基站模式与参数.md
       - 日志升级与恢复: SwiftWing R1-G RTK基站/日志升级与恢复.md
       - 日志下载与分析: SwiftWing R1-G RTK基站/日志下载与分析.md
+    - RTK配套软件与固件:
+      - QGC下载与USB连接: RTK通用/软件下载与USB连接.md
+      - QGC USB固件升级: RTK通用/QGC固件升级.md
     - 迅翼 E1 以太网交换机:
       - 产品介绍: SwiftWing_E1_交换机/产品介绍.md
       - 硬件接口与接线: SwiftWing_E1_交换机/硬件接口与接线.md
