@@ -56,6 +56,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">PX4飞控参数</a>
@@ -88,11 +90,21 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口输出RTCM差分</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E5%8D%87%E7%BA%A7%E4%B8%8E%E6%81%A2%E5%A4%8D/">日志升级与恢复</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
                 </li>
     </ul>
                   </li>
@@ -223,7 +235,7 @@
                 <div class="rtk-guide" aria-hidden="true"></div>
 
 <h1 id="_1">接口数据与差分链路</h1>
-<p>先了解接口的数据方向，再选择 USB 或无线方案。这里的“输入 / 输出”均相对于 RTK 设备。</p>
+<p>先了解接口的数据方向，再选择 USB、无线或 UART 方案。这里的“输入 / 输出”均相对于 RTK 设备。</p>
 <p>跨厂家搭配分别按产品章节操作：<a href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E5%B7%AE%E5%88%86%E4%B8%8EWi-Fi%E5%90%8E%E5%8F%B0/#third-party-base">其他厂家基站 → SwiftWing 移动端</a>、<a href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/#third-party-rover">SwiftWing 基站 → 其他厂家移动端</a>。本页的设备参数、USB 身份与调试口定义仅适用于 SwiftWing 硬件；第三方接口和航向参数不套用本表。</p>
 <h2 id="_2">外部接口各传什么</h2>
 <table>
@@ -285,10 +297,10 @@
 <td>基站是服务器，QGC 是客户端</td>
 </tr>
 <tr>
-<td>UART0 调试口</td>
-<td>3.3 V TTL 调试 / 救援通信</td>
-<td>ESP32 启动日志与配套管理响应</td>
-<td>技术维护，不是接飞控 GPS2 的 GNSS 输出</td>
+<td>UART0，U29</td>
+<td>默认配置请求；数据模式下移动端 RX 接收 RTCM</td>
+<td>默认日志/配置响应；数据模式下基站 TX 输出 RTCM、移动端 TX 输出导航</td>
+<td>0.1.27 新增，UART_ENABLE 默认 0；3.3 V TTL</td>
 </tr>
 <tr>
 <td>XT30 / USB 5 V / CAN 5 V</td>
@@ -305,7 +317,7 @@
 </tbody>
 </table>
 <p>TCP 2101 是原始流服务，<strong>不是 NTRIP Caster</strong>，无需挂载点或 NTRIP 账户。移动端 Wi-Fi 用于管理；把它和基站连到同一个热点，不会自动收到差分。</p>
-<h2 id="_3">推荐的两条差分链路</h2>
+<h2 id="qgc-can">经 QGC 与 CAN 的差分链路</h2>
 <pre><code class="language-text">USB：基站 ANT1 → 基站 → 主板 USB CDC1 → SwiftWing QGC
                                                      ↓ MAVLink GPS_RTCM_DATA
 无线：基站 ANT1 → 基站 → Wi-Fi UDP / TCP → SwiftWing QGC → 飞控
@@ -321,14 +333,14 @@
 <p>经典 PX4 的 profile1 使用旧 Fix2 ECEF 航向扩展，并处理旧相对航向锁存；不能据此认为任意新版 PX4 main 都支持。双天线定向与外部基站改善位置是两套解算质量，位置固定不自动代表航向有效。</p>
 <p>移动端从选定 CAN 源接收 <code>uavcan.equipment.gnss.RTCMStream</code>，校验并写到板内 UM982 COM2。<code>RTCM_SRC_ID=0</code> 自动选择有效来源；经飞控转发时源节点通常是飞控，而不是远处基站。不要把基站站号 <code>BASE_ID</code>、设备序列号和 CAN 节点号混用。</p>
 <p>基站手动出口可启用 CAN 差分，适合专门设计的直连链路；它不替代常规地面站链路的配置。先用本教程 USB / UDP → QGC → 飞控 → CAN 方案完成首次接入。</p>
-<h2 id="_4">板内串口与外部调试口的区别</h2>
+<h2 id="_3">板内串口与外部调试口的区别</h2>
 <ul>
 <li><strong>UM982 COM1</strong> 接 ESP32 GPIO8 / GPIO9，用于接收机配置、<code>BESTNAVA</code> 定位、<code>UNIHEADINGA</code> 航向和状态。</li>
-<li><strong>UM982 COM2</strong> 接 ESP32 GPIO2 / GPIO3：基站从这里读取 RTCM；移动端向这里写入 CAN 收到的差分。当前固件管理此口，目标速率 115200、8N1。</li>
-<li><strong>外部 UART0</strong> 接 ESP32 GPIO43 / GPIO44，用于主控调试。它与上述两个 UM982 端口不是同一路。</li>
+<li><strong>UM982 COM2</strong> 接 ESP32 GPIO2 / GPIO3：基站从这里读取 RTCM；移动端向这里写入 CAN 或已启用 UART 收到的差分。当前固件管理此口，目标速率 115200、8N1。</li>
+<li><strong>外部 UART0</strong> 接 ESP32 GPIO43 / GPIO44，默认用于主控调试；0.1.27 可按角色开启导航/差分数据模式。它与上述两个 UM982 端口不是同一路。</li>
 </ul>
-<p>当前基站配置输出 <code>1006</code> 约每 5 秒、<code>1033</code> 约每 10 秒，以及 <code>1074 / 1084 / 1094 / 1124</code> 观测约每秒一次。USB / UDP / TCP 转发的是这些 RTCM 数据，不是飞控 MAVLink。<code>GPS1_RATE_MS</code> 改的是移动端定位 / 航向更新，不改变基站这些 RTCM 周期。</p>
-<h2 id="_5">逐段确认是否成功</h2>
+<p>当前基站配置输出 <code>1006</code> 约每 5 秒、<code>1033</code> 约每 10 秒，以及 <code>1074 / 1084 / 1094 / 1124</code> 观测约每秒一次。USB / UDP / TCP 和已开启的基站 UART 转发的是这些 RTCM 数据，不是飞控 MAVLink。<code>GPS1_RATE_MS</code> 改的是移动端定位 / 航向更新，不改变基站这些 RTCM 周期。</p>
+<h2 id="_4">逐段确认是否成功</h2>
 <ol>
 <li><strong>基站接收机</strong>：显示基站 RTCM 就绪，有新鲜参考与观测数据。</li>
 <li><strong>QGC 接收</strong>：有效帧持续增长，CRC 无持续错误，帧龄新鲜；“已连接串口”只是连接状态。</li>
@@ -337,6 +349,13 @@
 <li><strong>接收机解算及飞控采用</strong>：分别查看位置解、有效航向和估计器融合。前四步只证明传输，不能代替第五步。</li>
 </ol>
 <p>实际操作见 <a href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">USB 差分</a>、<a href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/Wifi%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">Wi-Fi 差分</a>和<a href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E5%B7%AE%E5%88%86%E4%B8%8EWi-Fi%E5%90%8E%E5%8F%B0/">移动端差分与后台</a>。</p>
+<h2 id="uart">UART 直连差分与导航</h2>
+<pre><code class="language-text">基站 UART TX → 电台/有线透传 → 移动端 RTCM RX
+移动端 UART TX → 飞控 GNSS RX：定位、速度、有效双天线航向
+飞控 GNSS TX → 移动端 UART RX：飞控支持转发的 RTCM
+</code></pre>
+<p>UART 默认关闭；开启后基站输出原始 RTCM3，移动端输出 NMEA 及速度扩展并接收 RTCM。移动端不把 RTCM 再从 TX 透传出去。电台与飞控不能同时把两个 TX 并接到同一个 RX。</p>
+<p>步骤见<a href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">基站串口输出</a>和<a href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">移动端串口接入</a>。后者包含 PX4 / ArduPilot 版本与协议限制；不能把 CAN 的参数设置直接用于 UART。</p>
               
             </div>
           </div><footer>

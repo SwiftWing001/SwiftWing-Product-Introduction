@@ -56,6 +56,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
                 </li>
                 <li class="toctree-l2 current"><a class="reference internal current" href="#">PX4飞控参数</a>
@@ -96,11 +98,21 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口输出RTCM差分</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E5%8D%87%E7%BA%A7%E4%B8%8E%E6%81%A2%E5%A4%8D/">日志升级与恢复</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
                 </li>
     </ul>
                   </li>
@@ -233,6 +245,7 @@
                 <div class="rtk-guide" aria-hidden="true"></div>
 
 <h1 id="px4">PX4 飞控参数</h1>
+<p>本页用于 <strong>CAN 接法</strong>。固件 0.1.27 的 UART 接法及其 NMEA 限制请看<a href="../%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位与差分</a>，不要混用两条链路的参数。</p>
 <p>本项目经典 PX4 模式对应仍接收旧 Fix2 ECEF 航向扩展的 v1.17.0 路径。较新 PX4 main 已移除此接收方式，不能把「版本更高」理解为必然兼容。AUTO 识别到 PX4 家族也不等于精确版本已验证。[S1][S2]</p>
 <p>先导出飞控参数备份。飞控通过 USB 或遥测连接 QGC 后，进入 <strong>飞行器设置 / Vehicle Setup → 参数 / Parameters</strong>，搜索下面的完整参数名，核对当前值后修改并保存；这里不是 SwiftWing RTK 设备参数列表。按重启提示完成后重新读回。以下按 CAN1、单个目标 GNSS 实例说明；CAN2 或多 GPS 系统需核对实际接线和 GPS 实例，勿把板型默认值直接覆盖到另一架飞机。</p>
 <h2 id="_1">一、参数配置</h2>
@@ -302,7 +315,7 @@
 <ol>
 <li>保存飞控参数，按 QGC 提示重启飞控；建议本次配置完成后飞控和移动端一起正常重新上电。</li>
 <li>在 QGC 确认移动端的卫星数与定位数据持续更新，操作见<a href="../%E5%B7%AE%E5%88%86%E4%B8%8EWi-Fi%E5%90%8E%E5%8F%B0/#qgc-gps">差分接入与数据检查</a>。</li>
-<li>在 MAVLink 检测中查看 <code>GPS_RAW_INT.yaw</code>和<code>GLOBAL_POSITION_INT.hdg</code>是否一致。一致则说明飞控使用了RTK航向。</li>
+<li>在 MAVLink 检测中查看 <code>GPS_RAW_INT.yaw</code> 与 <code>GLOBAL_POSITION_INT.hdg</code>；前者是 GPS 航向报告，后者是飞控融合航向。两者接近仅可作辅助检查，是否实际融合 RTK 航向还需查看估计器的航向观测采用、拒绝及重置状态。</li>
 </ol>
 <p><img alt="1794725474444" src="../image/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/1794725474444.png" /></p>
 <p><img alt="1794725606537" src="../image/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/1794725606537.png" /></p>

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/SwiftWing-Product-Introduction/SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>串口输出RTCM差分 - SwiftWing 产品介绍 文档</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../stylesheets/rtk.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u4e32\u53e3\u8f93\u51faRTCM\u5dee\u5206";
+        var mkdocs_page_input_path = "SwiftWing R1-G RTK\u57fa\u7ad9\\\u4e32\u53e3\u8f93\u51fa\u5dee\u5206.md";
+        var mkdocs_page_url = "/SwiftWing-Product-Introduction/SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> SwiftWing 产品介绍 文档
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">主页</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">产品介绍</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 R1 RTK 移动端</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/">产品介绍</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速上手</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%A1%AC%E4%BB%B6%E5%AE%89%E8%A3%85/">天线安装与天线基线</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">PX4飞控参数</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/ArduPilot%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">ArduPilot（APM）飞控参数</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E5%B7%AE%E5%88%86%E4%B8%8EWi-Fi%E5%90%8E%E5%8F%B0/">基站RTK的使用</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E7%BD%91%E7%BB%9CRTK%E7%9A%84%E4%BD%BF%E7%94%A8/">网络RTK的使用</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E6%97%A5%E5%BF%97%E4%B8%8E%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98/">日志升级与恢复</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >迅翼 R1-G RTK 基站</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../SwiftWing%20R1-G%20RTK%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/">产品介绍</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速上手</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E7%A1%AC%E4%BB%B6%E5%8A%9F%E8%83%BD%E4%B8%8E%E6%8E%A5%E5%8F%A3/">硬件功能与接口</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%BE%9B%E7%94%B5%E4%B8%8E%E5%85%85%E7%94%B5/">供电与充电</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../QGC%E5%9C%B0%E9%9D%A2%E7%AB%99%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">QGC地面站参数修改</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../Wifi%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">无线输出差分</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">串口输出RTCM差分</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#_1">一、接线</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_2">二、升级并开启输出</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#rtcm_1">三、RTCM 格式与周期</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_3">四、实测数据示例</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_4">五、查看输出与排查</a>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E6%97%A5%E5%BF%97%E5%8D%87%E7%BA%A7%E4%B8%8E%E6%81%A2%E5%A4%8D/">日志升级与恢复</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 E1 以太网交换机</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_E1_%E4%BA%A4%E6%8D%A2%E6%9C%BA/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/">产品介绍</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_E1_%E4%BA%A4%E6%8D%A2%E6%9C%BA/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%8E%A5%E7%BA%BF/">硬件接口与接线</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_E1_%E4%BA%A4%E6%8D%A2%E6%9C%BA/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 P1无人机分电板</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P1%E5%88%86%E7%94%B5%E6%9D%BF/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P1%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P1%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">配置指南（PX4）</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 P2无人机分电板</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">概述</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">配置指南（PX4）</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 MS4525DO空速计</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E7%A9%BA%E9%80%9F/1_%E8%BF%85%E7%BF%BCMS4525DO%E7%A9%BA%E9%80%9F%E8%AE%A1/">概述</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E7%A9%BA%E9%80%9F/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 A2 DroneCAN DLVR-L10D空速计</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../CAN%E7%A9%BA%E9%80%9F%E8%AE%A1/0_SwiftWing_A2_DroneCAN%E7%A9%BA%E9%80%9F%E6%A8%A1%E5%9D%97/">概述</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../CAN%E7%A9%BA%E9%80%9F%E8%AE%A1/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../CAN%E7%A9%BA%E9%80%9F%E8%AE%A1/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../CAN%E7%A9%BA%E9%80%9F%E8%AE%A1/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">配置指南（PX4）</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../CAN%E7%A9%BA%E9%80%9F%E8%AE%A1/DroneCAN_GUI_Tool%E4%BD%BF%E7%94%A8/">DroneCAN GUI Tool使用</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 Mlrs</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../mlrs/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/mLRS%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B%E6%8C%87%E5%8D%97/">快速上手指南</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mlrs/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E7%A1%AC%E4%BB%B6%E5%8A%9F%E8%83%BD/">硬件功能</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mlrs/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/mLRS%E6%9F%A5%E7%9C%8B%E5%8F%8A%E6%9B%B4%E6%94%B9%E5%8F%82%E6%95%B0/">查看及更改参数</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mlrs/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/mLRS%E8%BF%9E%E6%8E%A5%E9%A3%9E%E6%8E%A7%E4%BD%BF%E7%94%A8/">连接飞控使用</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../mlrs/%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E8%93%9D%E7%89%99%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">蓝牙使用教程</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 Elrs</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../elrs/elrs%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">产品介绍</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../elrs/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E4%BB%8B%E7%BB%8D/">硬件接口介绍</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../elrs/elrs%E6%8E%A5%E6%94%B6%E6%9C%BA%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B/">快速上手</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >使用CRSF、SBUS</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/%E9%A3%9E%E6%8E%A7%E9%85%8D%E7%BD%AE/">CRSF、SBUS飞控配置</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/%E5%9B%BA%E4%BB%B6%E5%88%B7%E5%86%99/">固件刷写</a>
+                </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" >使用MAVLINK回传</a>
+    <ul>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/mavlink%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">mavlink使用说明</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/elrs%E6%8E%A5%E6%94%B6%E6%9C%BAmavlink%E5%88%B0%E6%89%8B%E4%BD%BF%E7%94%A8/">mavlink到手使用</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/mavlink%E5%9B%BA%E4%BB%B6%E5%88%B7%E5%86%99/">mavlink固件刷写</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/mavlink%E9%81%A5%E6%8E%A7%E5%99%A8%E8%AE%BE%E7%BD%AE/">mavlink遥控器设置</a>
+                </li>
+                <li class="toctree-l3"><a class="reference internal" href="../../elrs/mavlink%E9%A3%9E%E6%8E%A7%E9%85%8D%E7%BD%AE/">mavlink飞控配置</a>
+                </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">SwiftWing 产品介绍 文档</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">产品介绍</li>
+          <li class="breadcrumb-item">迅翼 R1-G RTK 基站</li>
+      <li class="breadcrumb-item active">串口输出RTCM差分</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div class="rtk-guide" aria-hidden="true"></div>
+
+<h1 id="rtcm">基站串口输出 RTCM 差分</h1>
+<p>从 <strong>RTK 固件 0.1.27</strong> 起，基站可通过对外 <strong>U29 / UART0</strong> 输出标准 RTCM 3.x 二进制数据，供无线透传电台、电脑或其它兼容 RTK 移动端接收。此功能<strong>默认关闭，通过参数开启</strong>；使用 QGC 配置需要配套 Windows B12。</p>
+<p>本页以基站为发送端。移动端的同一接口是 <strong>TX 输出定位/定向，RX 接收 RTCM</strong>，使用方法见<a href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">移动端串口定位与差分</a>。</p>
+<h2 id="_1">一、接线</h2>
+<p>U29 为外部 ESP32 UART0，信号电平 <strong>3.3 V TTL</strong>。连接器电气针号及观察方向按<a href="../../RTK%E9%80%9A%E7%94%A8/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E7%BA%BF%E5%BA%8F/">硬件接口与线序</a>核对，不能只按线色连接。</p>
+<table>
+<thead>
+<tr>
+<th>基站 U29</th>
+<th>单向输出差分时接到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 脚 TX / GPIO43</td>
+<td>透传电台 RX、USB-UART RX，或移动端已配置为 RTCM 输入的 RX</td>
+</tr>
+<tr>
+<td>4 脚 GND</td>
+<td>对端 GND</td>
+</tr>
+<tr>
+<td>3 脚 RX / GPIO44</td>
+<td>单向基站差分输出无需连接；关闭数据模式后用于调试接收</td>
+</tr>
+<tr>
+<td>1 脚公共 5 V</td>
+<td>供电针，按硬件供电方案连接；已独立供电时不必并接电源线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>电源针为 5 V，不代表 TX/RX 允许 5 V 信号。</strong> RS232、RS485 或不同逻辑电平需使用相应转换器。外部 UART0 与板内 UM982 COM1/COM2、原生 USB 两个虚拟串口是不同接口。</p>
+<pre><code class="language-text">有线：基站 U29 TX ─────────────→ 移动端 RTCM RX
+      基站 GND   ─────────────→ 移动端 GND
+
+电台：基站 U29 TX → 地面电台 RX → 无线链路 → 机载电台 TX → 移动端 RTCM RX
+</code></pre>
+<p>电台选择原始二进制透明传输；不要把 RTCM 转成十六进制文本，也不要在流中加入调试文字。两端电台与各自串口设备的波特率分别匹配。</p>
+<h2 id="_2">二、升级并开启输出</h2>
+<ol>
+<li>将基站主板原生 USB 接电脑，在 QGC 选中正确基站，确认固件为 <strong>0.1.27</strong>。旧版本先按<a href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB 固件升级</a>更新。</li>
+<li>ANT1 接好合适的天线，放在室外无遮挡处。按<a href="../%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>完成自动测量或已知坐标建站，确认有新鲜 RTCM。</li>
+<li>进入 <strong>应用设置 → NTRIP/RTK → 所选 SwiftWing RTK → UART 数据接口（默认关闭）</strong>。</li>
+<li>设置 <strong><code>UART_ENABLE=1</code>、<code>UART_BAUD=115200</code></strong>，点击 <strong>应用并保存</strong>，等待成功，再点 <strong>重新读取</strong>核对。</li>
+<li>接收设备设为 <strong>115200、8 个数据位、无校验、1 个停止位（8N1）、无流控</strong>。其它波特率按双方能力选择；固件允许 57600/115200/230400/460800/921600。</li>
+<li>观察接收端有效 RTCM 帧数、CRC 和更新时间，确认持续接收后再检查移动端解算结果。</li>
+</ol>
+<p>UART 是独立开关，<strong>无需在 <code>RTCM_OUT_MASK</code> 中增加一个串口位</strong>，也无需为 UART 改成手动路由。开启 UART 不会代替原有 USB/UDP/TCP/CAN 的出口设置。</p>
+<p>数据模式启用后，此 UART 停止输出应用调试日志和配置响应。后续改参继续通过原生 USB 或可访问的网络后台；要恢复 UART 调试模式，将 <code>UART_ENABLE=0</code> 并保存，串口恢复 115200。ROM/bootloader 的早期启动字节可能在应用接管前出现，接收端应按 RTCM 帧头和 CRC 同步。</p>
+<h2 id="rtcm_1">三、RTCM 格式与周期</h2>
+<p>这是标准二进制 RTCM3 帧，按原始字节透传即可：</p>
+<pre><code class="language-text">帧头 0xD3 | 保留位 6 bit + 数据长度 10 bit | RTCM 消息体 | CRC24Q 24 bit
+</code></pre>
+<p>当前基站输出固定参考坐标及 MSM4 观测，实测消息类型如下。<code>GPS1_RATE_MS</code> 是移动端定位更新参数，不用于调整本表的基站消息周期。</p>
+<table>
+<thead>
+<tr>
+<th>RTCM 类型</th>
+<th>数据内容</th>
+<th>输出周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1006</td>
+<td>参考站天线参考点坐标及天线高</td>
+<td>约 5 秒</td>
+</tr>
+<tr>
+<td>1033</td>
+<td>接收机、天线描述</td>
+<td>约 10 秒</td>
+</tr>
+<tr>
+<td>1074</td>
+<td>GPS MSM4 观测</td>
+<td>约 1 秒</td>
+</tr>
+<tr>
+<td>1084</td>
+<td>GLONASS MSM4 观测</td>
+<td>约 1 秒</td>
+</tr>
+<tr>
+<td>1094</td>
+<td>Galileo MSM4 观测</td>
+<td>约 1 秒</td>
+</tr>
+<tr>
+<td>1124</td>
+<td>北斗 MSM4 观测</td>
+<td>约 1 秒</td>
+</tr>
+</tbody>
+</table>
+<p>接收端应支持参考消息 1006 和对应的 MSM4 观测，使用相同参考站号，且具备共同的卫星信号。当前没有输出 RTCM 1230；不同接收机对 GLONASS 偏差处理的要求需按其型号说明核对。以 ZED-F9P 为例，官方说明支持上述消息，并要求 GLONASS 固定解的差分流包含 1230 或 1033，当前流包含 1033。<a href="https://content.u-blox.com/sites/default/files/ZED-F9P_IntegrationManual_UBX-18010802.pdf">接收机兼容说明</a></p>
+<h2 id="_3">四、实测数据示例</h2>
+<p>2026-12-10，标准基站由 0.1.25 保参升级至 0.1.27 后，经 USB-UART 适配器以 115200 接收。以下是<strong>真实数据流的统计展示，不是需要发送的文本报文</strong>；示例 COM3 只是当次电脑分配的端口。</p>
+<pre><code class="language-text">端口：COM3；115200 / 8N1 / 无流控
+采集时长：30.078 秒
+接收字节：9240
+完整 RTCM 帧：129
+参考站号：0
+CRC 错误：0
+混入日志/JSON 字节：0
+UART 丢弃计数增量：0
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>消息类型</th>
+<th style="text-align: right;">本次帧数</th>
+<th style="text-align: right;">本次最大帧间隔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1006</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5.000 秒</td>
+</tr>
+<tr>
+<td>1033</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">10.000 秒</td>
+</tr>
+<tr>
+<td>1074</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.000 秒</td>
+</tr>
+<tr>
+<td>1084</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.016 秒</td>
+</tr>
+<tr>
+<td>1094</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.015 秒</td>
+</tr>
+<tr>
+<td>1124</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1.015 秒</td>
+</tr>
+</tbody>
+</table>
+<p>测试中也确认了“关闭 → 开启数据模式 → 关闭后恢复 UART 配置响应”。该结果证明这台设备在该接线和波特率下的 30 秒串口输出，不替代长期链路、其它型号兼容或定位精度验收。</p>
+<h2 id="_4">五、查看输出与排查</h2>
+<p>电脑可使用支持 RTCM3 的解析工具，也可在 QGC 的 <strong>NTRIP/RTK → 串口 / TCP / UDP 差分输入与转发</strong>中选择 <strong>Serial</strong>、实际 USB-UART 端口和波特率，点击 <strong>开始读取</strong>。需要经飞控继续转发时，再配置该链路的差分注入；不要让另一串口程序同时占用适配器。</p>
+<p>网页 <strong>设备设置 → 原始诊断数据</strong>中可核对 <code>uart_data_enabled</code>、<code>uart_baud</code>、<code>uart_tx_frames</code>、<code>uart_tx_bytes</code>、<code>uart_tx_dropped</code>，并结合 <code>rtcm_frames</code>、<code>rtcm_age_ms</code> 与基站就绪状态。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UART 没有任何字节</td>
+<td>先看基站是否生成 RTCM，再查 UART_ENABLE、端口、TX→RX、共地及波特率</td>
+</tr>
+<tr>
+<td>室内 0 卫星、基站未就绪</td>
+<td>把 ANT1 放到室外，等待搜星和建站；没有源数据时不能单凭串口无数据判故障</td>
+</tr>
+<tr>
+<td>只有 1006/1033</td>
+<td>参考/描述可以证明部分输出，但缺少持续观测时还不能完成差分定位</td>
+</tr>
+<tr>
+<td>有字节但 CRC 错误</td>
+<td>检查逻辑电平、线缆、波特率、电台是否改变字节，以及启动阶段的非 RTCM 数据</td>
+</tr>
+<tr>
+<td>接收正常但移动端不固定</td>
+<td>检查移动端 RTCM 输入使能、支持的消息/频点、共同卫星、基站坐标及数据延迟</td>
+</tr>
+<tr>
+<td>想从飞控普通遥测口输入</td>
+<td>需经过飞控支持的 RTCM 注入/转发协议，不能把遥测口直接等同于移动端 RTCM RX</td>
+</tr>
+</tbody>
+</table>
+<p>第三方移动端无需识别 SwiftWing 设备身份，但必须支持当前标准消息与对应输入接口。RTCM 已接收、移动端 RTK Fixed、双天线航向有效和飞控采用结果应分别检查。</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/" class="btn btn-neutral float-left" title="有线USB与地面站输出差分"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/" class="btn btn-neutral float-right" title="基站模式与参数">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright © 2026 深圳市牧空创新科技有限公司</p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -56,6 +56,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">PX4飞控参数</a>
@@ -106,15 +108,27 @@
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#_3">五、基站日常管理</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#0127">0.1.27：客户同名热点接入</a>
+    </li>
     </ul>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口输出RTCM差分</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E6%97%A5%E5%BF%97%E5%8D%87%E7%BA%A7%E4%B8%8E%E6%81%A2%E5%A4%8D/">日志升级与恢复</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
                 </li>
     </ul>
                   </li>
@@ -375,6 +389,9 @@
 <h2 id="_3">五、基站日常管理</h2>
 <p>风扇按本手册保存为 <strong>35 °C 开启、30 °C 停止</strong>；后台「风扇输出」与实际转动要分别确认。板温不是电芯温度；USB/CAN 5 V 读数不是电池电量。供电板低压报警与主板飞控状态蜂鸣分开。</p>
 <p>切换角色、重测坐标、恢复出厂或 UM982 原始命令都可能中断有效差分，不在飞行作业中执行。本项目没有搬移保护，移动基站前应结束相关作业、停稳后重新建站；「移动端继续有定位」不代表错误参考坐标下差分仍正确。</p>
+<h2 id="0127">0.1.27：客户同名热点接入</h2>
+<p>全新设备且没有历史 LAN 配置时，外部 Wi-Fi 名称和密码均预设为 <strong>SwiftWingRTK</strong>。客户将 2.4 GHz 路由器/热点设为相同名称和密码，在当前无线策略允许时设备会尝试连接；仍需核对实际 LAN IP。升级保留旧网络，已有设备按本页网络设置步骤修改。</p>
+<p>此默认值只决定加入哪个局域网，不替代 UDP 目标、QGC 监听和差分注入配置。也可以改用新增加的<a href="../%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口 RTCM 输出</a>。</p>
               
             </div>
           </div><footer>

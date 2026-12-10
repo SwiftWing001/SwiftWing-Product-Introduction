@@ -56,6 +56,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">PX4飞控参数</a>
@@ -98,11 +100,21 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口输出RTCM差分</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E5%8D%87%E7%BA%A7%E4%B8%8E%E6%81%A2%E5%A4%8D/">日志升级与恢复</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
                 </li>
     </ul>
                   </li>
@@ -235,6 +247,7 @@
                 <div class="rtk-guide" aria-hidden="true"></div>
 
 <h1 id="ardupilotapm">ArduPilot/APM 飞控参数</h1>
+<p>本页用于 <strong>CAN 接法</strong>。固件 0.1.27 的串口导航及 RTCM 接收按<a href="../%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">UART 专章</a>配置，不使用本页的 DroneCAN GPS 类型。</p>
 <p>本板单台 UM982 经 CAN 发送已校正的机头航向（Heading 20002），按普通 DroneCAN GPS 类型 9 接收；不是双接收机 moving-base pair，不套 GPS 类型 22/23 或串口 UM982 类型 25。[S5][S6]</p>
 <p>以下用 4.6 起新参数名；现场 4.8.0 开发版的接收记录不代表所有版本完成飞行融合验收。连接飞控后，在 QGC <strong>飞行器设置 → 参数</strong> 或 Mission Planner <strong>配置/调参 → 全部参数表</strong> 修改。先备份，保存后按提示重启、读回；不要在 RTK 设备列表修改飞控参数。</p>
 <h2 id="_1">一、参数配置</h2>

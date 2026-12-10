@@ -56,6 +56,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">PX4飞控参数</a>
@@ -88,11 +90,21 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口输出RTCM差分</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E5%8D%87%E7%BA%A7%E4%B8%8E%E6%81%A2%E5%A4%8D/">日志升级与恢复</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
                 </li>
     </ul>
                   </li>
@@ -257,8 +269,8 @@
 </tr>
 <tr>
 <td>UART0，U29</td>
-<td>ESP32 调试 / 救援</td>
-<td>3.3 V TTL 信号，不是 UM982 GNSS 串口</td>
+<td>默认调试/救援；0.1.27 可开启 UART 数据模式</td>
+<td>3.3 V TTL，基站输出 RTCM，移动端输出导航并接收 RTCM</td>
 </tr>
 <tr>
 <td>XT30</td>
@@ -325,7 +337,7 @@
 <tr>
 <th>U29 针号</th>
 <th>信号</th>
-<th>维护时连接</th>
+<th>接线方向</th>
 </tr>
 </thead>
 <tbody>
@@ -337,12 +349,12 @@
 <tr>
 <td>2</td>
 <td>ESP32 TX，GPIO43</td>
-<td>USB-UART 的 RX</td>
+<td>USB-UART / 电台 / 飞控的 RX，按配置承载数据</td>
 </tr>
 <tr>
 <td>3</td>
 <td>ESP32 RX，GPIO44</td>
-<td>USB-UART 的 TX</td>
+<td>对端 TX；移动端数据模式接收 RTCM</td>
 </tr>
 <tr>
 <td>4</td>
@@ -352,7 +364,7 @@
 </tbody>
 </table>
 <p><strong>电源针 5 V 不表示串口信号允许 5 V。</strong> 调试器使用 3.3 V TTL 逻辑；已独立供电时，先仅接 TX / RX / GND。U29 没有自动下载用 DTR / RTS 到 BOOT / EN 的连线。</p>
-<p>此口不要接到飞控 GPS1 / GPS2 后套用其他厂商的 UM982 串口教程。本板推荐的飞控接口是 CAN；板内 UM982 COM1 / COM2 已连接主控。各口实际协议见<a href="../%E6%8E%A5%E5%8F%A3%E6%95%B0%E6%8D%AE%E4%B8%8E%E5%B7%AE%E5%88%86%E9%93%BE%E8%B7%AF/">接口数据与差分链路</a>。</p>
+<p>0.1.27 的 UART 数据模式默认关闭，按角色启用后才承载导航/差分。移动端接飞控 GNSS 串口时，按<a href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">本板 UART 协议与步骤</a>配置；不能直接套用原生 UM982 串口协议设置。基站步骤见<a href="../../SwiftWing%20R1-G%20RTK%E5%9F%BA%E7%AB%99/%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口 RTCM 输出</a>。板内 UM982 COM1/COM2 仍由主控管理。</p>
 <h2 id="_2">电源、风扇与按键</h2>
 <p>USB、CAN 5 V 与 XT30 降压支路经电源合路供主板使用。关闭基站供电板开关时，如果主板 USB 或 CAN 仍供电，主板可能继续运行。USB / CAN 入口电压读数不表示固定优先级，也不是电池电量。</p>
 <p>风扇接 FAN+ / FAN−，不要把 FAN− 再搭接 GND。基站按本手册保存 <strong>FAN_ON_C=35、FAN_OFF_C=30</strong>后，板温达到 35 °C 开、降至 30 °C 或以下停；移动端不按基站策略开风扇。状态显示是开关控制输出，没有风扇转速测量。</p>

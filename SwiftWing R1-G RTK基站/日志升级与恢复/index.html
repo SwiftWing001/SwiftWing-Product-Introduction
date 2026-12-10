@@ -56,6 +56,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/QGC%E9%85%8D%E7%BD%AE%E7%A7%BB%E5%8A%A8%E7%AB%AF/">QGC地面站参数修改</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位、定向与差分接收</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/%E8%AE%BE%E5%A4%87%E5%90%8E%E5%8F%B0%E5%8F%82%E6%95%B0%E4%BF%AE%E6%94%B9/">设备网页后台</a>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../../SwiftWing_R1_RTK_%E7%A7%BB%E5%8A%A8%E7%AB%AF/PX4%E9%A3%9E%E6%8E%A7%E5%8F%82%E6%95%B0/">PX4飞控参数</a>
@@ -88,6 +90,8 @@
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../USB%E4%B8%8E%E5%9C%B0%E9%9D%A2%E7%AB%99%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">有线USB与地面站输出差分</a>
                 </li>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%B8%B2%E5%8F%A3%E8%BE%93%E5%87%BA%E5%B7%AE%E5%88%86/">串口输出RTCM差分</a>
+                </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E5%9F%BA%E7%AB%99%E6%A8%A1%E5%BC%8F%E4%B8%8E%E5%8F%82%E6%95%B0/">基站模式与参数</a>
                 </li>
                 <li class="toctree-l2 current"><a class="reference internal current" href="#">日志升级与恢复</a>
@@ -101,6 +105,14 @@
     </ul>
                 </li>
                 <li class="toctree-l2"><a class="reference internal" href="../%E6%97%A5%E5%BF%97%E4%B8%8B%E8%BD%BD%E4%B8%8E%E5%88%86%E6%9E%90/">日志下载与分析</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >RTK配套软件与固件</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E4%B8%8EUSB%E8%BF%9E%E6%8E%A5/">QGC下载与USB连接</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB固件升级</a>
                 </li>
     </ul>
                   </li>
@@ -268,7 +280,13 @@
 <div class="rtk-fineprint">断开当前外部 Wi-Fi 可清空当前名称并保存，但这不会删除已存网络。需要移除凭据时，在已存网络列表选择目标并明确删除；按 BOOT 或 EN 不等于恢复出厂。</div>
 
 <h2 id="_3">三、固件升级</h2>
-<p>常规升级优先使用网页或配套 USB 后台：</p>
+<p>Windows QGC B12 可直接用主板 USB 升级，详细步骤见<a href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB 固件升级</a>。</p>
+<ol>
+<li>在 <strong>应用设置 → NTRIP/RTK</strong> 选中基站并核对身份。</li>
+<li>找到 <strong>RTK USB 固件升级</strong>，选择 <strong>使用内置 RTK 固件 0.1.27</strong> 或 <strong>选择自定义 RTK 固件</strong>，自定义仅用兼容 <code>app.bin</code>。</li>
+<li>点击 <strong>开始 USB 升级</strong>，确认后保持供电，等待重启和同一设备重连；收到明确成功结果后核对版本、角色及原参数。</li>
+</ol>
+<p>该入口用于运行中的设备应用更新，空白芯片仍用配套首次烧录工具。以下为仍可使用的网页或配套 USB 后台方式：</p>
 <div class="admonition tip">
 <p class="admonition-title">建议</p>
 <p>通过无线网页上传前，在 <strong>局域网</strong> 页开启 <strong>无线高级维护</strong> 并保存；普通状态查看、改参数和日志下载不要求开启。有线 USB 管理按界面许可操作。</p>
