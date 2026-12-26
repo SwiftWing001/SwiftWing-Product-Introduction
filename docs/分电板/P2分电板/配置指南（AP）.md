@@ -50,7 +50,7 @@ BATT_I2C_ADDR=0
 ### 电池参数配置
 
 
-电流计默认参数适合监测6S标压lipro电池，其他节数的电池需要修改参数，操作如下：
+P2 支持 4–6S 电池，电流计默认按 6S 配置。使用 4S 或 5S 电池时，将分电板的 `BATT_SERIAL_NUM` 分别设为 `4` 或 `5`。
 
 1. 将控制器连接至 MissionPlanner 地面站。
 2. 进入配置 > 可选硬件 > Dronecan/UAVCAN 设置界面。
@@ -58,7 +58,7 @@ BATT_I2C_ADDR=0
 4. 点击[menu]，再点击paramters,将显示出电流计的参数列表
 可更改的参数如下：
 ```
-BAT_SERIAL_NUM 电池节数
+BATT_SERIAL_NUM 电池串数
 BATT_CAPACITY 电池容量，单位：mAh
 
 ```
