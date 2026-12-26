@@ -134,11 +134,27 @@
                 </li>
                 <li class="toctree-l2 current"><a class="reference internal current" href="#">使用说明</a>
     <ul class="current">
-    <li class="toctree-l3"><a class="reference internal" href="#_2">输出电压配置</a>
+    <li class="toctree-l3"><a class="reference internal" href="#_1">快速开始</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#_3">配置示例</a>
+    <li class="toctree-l4"><a class="reference internal" href="#_2">输出电压与通信接口选择</a>
     </li>
         </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_4">详细接线指南</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_5">技术参数</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_6">产品尺寸</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_7">引脚定义</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_8">产品灯语</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_9">产品参数</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_10">安全注意事项</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_11">联系支持</a>
     </li>
     </ul>
                 </li>
@@ -242,8 +258,9 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h2 id="_1">快速开始</h2>
-<h3 id="_2">输出电压配置</h3>
+                <h1 id="p2">迅翼 P2 无人机分电板使用说明</h1>
+<h2 id="_1">快速开始</h2>
+<h3 id="_2">输出电压与通信接口选择</h3>
 <p>根据您的设备需求，配置S1-S4焊盘：</p>
 <div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
   <strong>注意：建议使用尖头烙铁短接焊盘</strong><br>    
@@ -262,8 +279,8 @@
 <tr>
 <td>S1</td>
 <td>舵机电压</td>
-<td>8.4V</td>
-<td>5.0V</td>
+<td>8.4 V</td>
+<td>低压档，标称值与容差请按硬件版本确认</td>
 </tr>
 <tr>
 <td>S2</td>
@@ -289,7 +306,8 @@
 <h4 id="_3">配置示例</h4>
 <p><img alt="1787482369555" src="../image/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/1787482369555.png" /></p>
 <h2 id="_4">详细接线指南</h2>
-<p><img alt="1787482266590" src="../image/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/1787482266590.png" /></p>
+<p>下图的舵机按 S1 短接、输出 8.4 V 接线。接入舵机前，请核对舵机允许的供电电压。</p>
+<p><img alt="P2 的电池、电调、飞控、舵机、机载计算机和图传接线示例" src="../image/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/1787482266590.png" /></p>
 <h2 id="_5">技术参数</h2>
 <table>
 <thead>
@@ -312,8 +330,8 @@
 <td>Vishay金属一体成形电感、车规级合金采样电阻、Murata陶瓷电容，耐用性与稳定性双保障</td>
 </tr>
 <tr>
-<td>输入电压</td>
-<td>11.1V - 25.2V (3S-6S)</td>
+<td>电池输入</td>
+<td>接电前请按板上标识和对应版本规格核对电池类型、串数及满电电压。3S 兼容性与整板输入电压上下限待确认。</td>
 </tr>
 <tr>
 <td>最大电流</td>
@@ -321,7 +339,7 @@
 </tr>
 <tr>
 <td>舵机输出</td>
-<td>5V/8.4V 可选</td>
+<td>由 S1 选择，见上方选压表</td>
 </tr>
 <tr>
 <td>迷你PC输出</td>
@@ -332,19 +350,22 @@
 <td>5V/12V 可选</td>
 </tr>
 <tr>
-<td>安装孔距</td>
-<td>M3标准孔</td>
+<td>安装螺钉</td>
+<td>M3</td>
 </tr>
 <tr>
-<td>工作温度</td>
-<td>-20°C ~ 85°C</td>
+<td>安装孔中心距</td>
+<td>见下方 P2 尺寸图的孔位标注</td>
+</tr>
+<tr>
+<td>整板工作温度</td>
+<td>在售硬件版本的工作温度范围待确认</td>
 </tr>
 </tbody>
 </table>
-<pre><code>
-</code></pre>
 <h2 id="_6">产品尺寸</h2>
-<p><img alt="1787814309172" src="../image/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/1787814309172.png" /></p>
+<p>下图所示 P2 的板面为 <strong>100 × 40 mm</strong>，装配高度为 <strong>11.2 mm</strong>（从板上最高元器件处测量）。安装前请将手中板卡的外形和孔位与图纸核对。</p>
+<p><img alt="P2 板面长宽、装配高度及安装孔位尺寸图" src="../image/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/1787814309172.png" /></p>
 <h2 id="_7">引脚定义</h2>
 <p><img alt="1787799799502" src="../image/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/1787799799502.png" /></p>
 <h2 id="_8">产品灯语</h2>
