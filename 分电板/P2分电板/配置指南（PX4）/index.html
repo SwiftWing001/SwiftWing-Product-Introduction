@@ -281,6 +281,7 @@ UAVCAN_SUB_BAT 设置为“Raw data”（原始数据）
 </code></pre>
 <h2 id="_2">分电板参数配置</h2>
 <h3 id="can_1">修改电池参数（CAN）</h3>
+<p>P2 支持 4–6S 电池，电流计默认按 6S 配置。使用 4S 或 5S 电池时，将分电板的 <code>BATT_SERIAL_NUM</code> 分别设为 <code>4</code> 或 <code>5</code>。</p>
 <ol>
 <li>打开QGC参数配置页面</li>
 <li>下滑找到”Component+编号“选项卡，点击进入（每次飞控重启后编号会改变）</li>

@@ -132,9 +132,11 @@
     <ul class="current">
                 <li class="toctree-l2 current"><a class="reference internal current" href="#">概述</a>
     <ul class="current">
-    <li class="toctree-l3"><a class="reference internal" href="#_1">供电接口</a>
+    <li class="toctree-l3"><a class="reference internal" href="#_1">整板规格</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#_2">电源监测</a>
+    <li class="toctree-l3"><a class="reference internal" href="#_2">供电接口</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_3">电源监测</a>
     </li>
     </ul>
                 </li>
@@ -242,7 +244,38 @@
               
                 <h1 id="p2">迅翼 P2 无人机分电板</h1>
 <p>P2 为 Y3 垂起和双发固定翼无人机分配电池电源，同时测量电池电压和电流。飞控可通过 DroneCAN 读取电源数据，机板还为舵机、机载计算机和图传提供可选电压输出。</p>
-<h2 id="_1">供电接口</h2>
+<h2 id="_1">整板规格</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入电压</td>
+<td>12.8–25.8 V</td>
+</tr>
+<tr>
+<td>电池串数</td>
+<td>4–6S，电流计默认按 6S 配置</td>
+</tr>
+<tr>
+<td>工作温度</td>
+<td>−10 至 60 °C</td>
+</tr>
+<tr>
+<td>板面尺寸</td>
+<td>100 × 40 mm</td>
+</tr>
+<tr>
+<td>装配高度</td>
+<td>11.2 mm</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_2">供电接口</h2>
 <table>
 <thead>
 <tr>
@@ -261,7 +294,7 @@
 </tr>
 <tr>
 <td>舵机</td>
-<td>S1 断开为低压档，短接为 8.4 V</td>
+<td>S1 断开为 5.0 V，短接为 8.4 V</td>
 <td>6 A</td>
 <td>10 A</td>
 </tr>
@@ -285,8 +318,8 @@
 </tr>
 </tbody>
 </table>
-<p>选用电池、设置舵机低压档和核对安装空间时，请参阅<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>中的技术参数与 P2 尺寸图。</p>
-<h2 id="_2">电源监测</h2>
+<p>焊盘位置、接线示例和安装孔位见<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>。</p>
+<h2 id="_3">电源监测</h2>
 <p>P2 采用 STM32L431xC 主控（256 KB Flash）和 20 位 INA228AQDGSRQ1 采样芯片，监测电池电压、电流、功率、电量和能量。电流测量范围为 0–120 A。电池电压采样精度为 +0.1%，电流采样精度为 ±2%。板上使用 Vishay 一体成形电感、合金采样电阻和 Murata 陶瓷电容。</p>
 <p>S2 焊盘选择 CAN 或 I²C。请按飞控平台查看<a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot 配置指南</a>或<a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">PX4 配置指南</a>。</p>
               
