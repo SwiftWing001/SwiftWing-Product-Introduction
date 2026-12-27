@@ -80,3 +80,52 @@
   height: 1px;
   background: #ffffff30;
 }
+
+/* Show the connector panel from the full E1 detail sheet. */
+.rst-content a[href$="/e1-pinout.png"]:has(> img) {
+  display: block;
+  aspect-ratio: 1152 / 446;
+  overflow: hidden;
+  border: 1px solid #d6e6f2;
+  border-radius: 8px;
+}
+.rst-content p > a:only-child > img[src$="/e1-pinout.png"] {
+  width: 111.111%;
+  max-width: none;
+  transform: translate(-5%, -24%);
+}
+.rst-content .e1-pins {
+  width: 100%;
+  margin: 12px 0 20px;
+  border-collapse: collapse;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.rst-content .e1-pins :is(th,td) {
+  padding: 10px 4px;
+  border: 1px solid #cddfec;
+  text-align: center;
+}
+.rst-content .e1-pins thead { background: #17659b; color: white; }
+.rst-content .e1-pins tbody { color: #105581; background: #edf6ff; font-weight: bold; }
+.rst-content .e1-pins tbody tr:last-child { color: #784006; background: #fff6e7; }
+.rst-content .e1-pins td { width: 18%; }
+@media (max-width: 520px) {
+  .rst-content .e1-pins { font-size: 13px; }
+  .rst-content .e1-pins :is(th,td) { padding: 9px 2px; }
+}
+
+.rst-content table.e1-pins { display: table; table-layout: fixed; }
+.rst-content .e1-pins th:first-child { width: 28%; }
+.rst-content a[href$="/e1-pinout.png"]:has(> img[alt^="E1 网口灯位"]) {
+  aspect-ratio: 1152 / 298;
+}
+.rst-content p > a:only-child > img[src$="/e1-pinout.png"][alt^="E1 网口灯位"] {
+  transform: translate(-5%, -70.86%);
+}
+@media (max-width: 520px) {
+  .rst-content:has(.e1-pins) :is(h1,h2,p) { margin-block: 12px; }
+  .rst-content:has(.e1-pins) h2 { font-size: 18px; }
+  .rst-content:has(.e1-pins) p { line-height: 1.6; }
+  .rst-content .e1-pins th:first-child { font-size: 12px; }
+}

@@ -26,7 +26,7 @@
 
 ### E1 以太网交换机
 
-[产品介绍](SwiftWing_E1_交换机/产品介绍.md)　·　[硬件接口与接线](SwiftWing_E1_交换机/硬件接口与接线.md)　·　[使用说明](SwiftWing_E1_交换机/使用说明.md)
+[产品与规格](SwiftWing_E1_交换机/产品介绍.md)　·　[接口线序图与接线](SwiftWing_E1_交换机/硬件接口与接线.md)　·　[指示灯、组网与排障](SwiftWing_E1_交换机/使用说明.md)
 
 ### mLRS 数遥一体链路
 
