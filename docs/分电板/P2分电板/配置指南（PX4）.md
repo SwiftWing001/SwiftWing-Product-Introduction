@@ -1,7 +1,5 @@
 # P2 接入 PX4
 
-<div class="p2-guide"></div>
-
 先按[安装与接线](使用说明.md)检查 S2。**短接 S2 使用 DroneCAN，断开 S2 使用 I²C**。若不确定飞控固件是否包含 INA228 驱动，建议使用 DroneCAN。
 
 ## DroneCAN 接入

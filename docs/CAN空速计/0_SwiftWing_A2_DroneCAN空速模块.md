@@ -1,4 +1,6 @@
-# SwiftWing A2 DroneCAN 高精度DLVR-L10D空速模块 | 适配 PX4 / ArduPilot
+# 迅翼 A2 DroneCAN 空速计
+
+<div class="product-spec"><span><b>DLVR-L10D</b>差压传感器</span><span><b>50 Hz</b>默认发布频率</span><span><b>DroneCAN</b>通信接口</span></div>
 
 ## 产品特点
 

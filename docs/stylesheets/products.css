@@ -1,0 +1,82 @@
+/* SwiftWing product manuals */
+.rst-content {
+  --product-blue: #17659b;
+  --product-line: #d6e6f2;
+}
+.rst-content h2 {
+  margin: 1.65em 0 .85em;
+  padding-bottom: .35em;
+  border-bottom: 1px solid var(--product-line);
+  color: var(--product-blue);
+}
+.rst-content h3 { color: #204b6a; margin: 1.4em 0 .7em; }
+.rst-content :is(p, ul li, ol li) { line-height: 1.8; }
+.rst-content :is(ul,ol) li { margin-bottom: .5em; }
+.rst-content .wy-table-responsive { display: block; width: 100%; }
+.rst-content .wy-table-responsive table, .rst-content table.docutils { width: 100%; }
+.rst-content .wy-table-responsive table :is(th,td), .rst-content table.docutils :is(th,td) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+  vertical-align: middle;
+}
+.rst-content table.docutils thead th { background: var(--product-blue); color: white; }
+.rst-content :is(p,li,td) > code { overflow-wrap: anywhere; white-space: normal; color: #105581; }
+.rst-content p > img:only-child, .rst-content p > a:only-child > img:only-child {
+  display: block;
+  margin: auto;
+  border-radius: 6px;
+  height: auto;
+}
+.rst-content .product-note, .rst-content blockquote {
+  margin: 0 0 1.4em;
+  padding: 12px 16px;
+  background: #edf6ff;
+  color: #17466a;
+  border-left: 4px solid var(--product-blue);
+  line-height: 1.7;
+}
+.rst-content blockquote > :last-child { margin-bottom: 0; }
+.rst-content .product-note + .product-note { margin-top: -1em; }
+.rst-content .admonition.warning .admonition-title { background: #945000; }
+.rst-content .admonition.warning { background: #fff6e7; }
+.rst-content img[src$="v14/p2.png"] { width: 78%; max-width: 540px; filter: drop-shadow(0 10px 9px #113b6024); }
+.rst-content img[src*="v14/"][src$=".jpg"] { width: 100%; max-width: 570px; }
+.rst-content .product-spec { display: flex; text-align: center; margin: 0 0 24px; padding: 15px 0; background: #edf6ff; color: #405f7a; font-size: 14px; border-radius: 6px; }
+.rst-content .product-spec span { flex: 1; }
+.rst-content .product-spec span + span { border-left: 1px solid #c4dcef; }
+.rst-content .product-spec b { display: block; color: #105581; font-size: clamp(14px, 3vw, 21px); margin-bottom: 4px; }
+
+@media (max-width: 520px) {
+  .rst-content .product-spec { font-size: 12px; }
+  .rst-content .wy-table-responsive table :is(th,td) { padding: 6px 4px; font-size: 13px; }
+  .rst-content img[src$="v14/p2.png"] { width: 98%; }
+  .rst-content h1 { font-size: 1.5em; }
+  .rst-content h2 { font-size: 1.25em; }
+}
+
+.rst-content img[src$="/image/p1.webp"] { width: min(100%, 370px); }
+.rst-content .product-spec span { overflow-wrap: anywhere; }
+.rst-content .admonition.note { background: #edf6ff; border-left: 4px solid #17659b; }
+.rst-content .admonition.note .admonition-title { background: #17659b; }
+.rst-content img:is([src$="/1785309630323.png"], [src$="/1785309682488.png"]) { max-width: min(100%, 400px); }
+
+/* The overview already lists the same product groups in its body. */
+.wy-menu-vertical > ul:first-child > li > ul,
+.wy-menu-vertical > ul:first-child > li > a .toctree-expand { display: none; }
+.wy-menu-vertical > p.caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 3px;
+  color: #76c5ff;
+  font-size: 14px;
+  letter-spacing: .03em;
+  text-transform: none;
+}
+.wy-menu-vertical > p.caption::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ffffff30;
+}

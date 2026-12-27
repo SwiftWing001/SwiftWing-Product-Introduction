@@ -1,4 +1,4 @@
-# mavlink到手使用
+# ELRS MAVLink 到手使用
 
 ## elrs接收机版本
 

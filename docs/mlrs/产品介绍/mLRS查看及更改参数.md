@@ -1,3 +1,5 @@
+# mLRS 参数查看与修改
+
 ## 方法一、遥控器脚本修改参数（推荐）
 
 ### 所需材料
@@ -45,7 +47,7 @@
 
 6. 可通过拨动滚轮键，选择修改查看当前参数
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
+<div class="product-note">
   <strong>注意：事先将高频头和接收机对频好并通电才可通过遥控器完成两端参数修改</strong><br>
 </div>
 

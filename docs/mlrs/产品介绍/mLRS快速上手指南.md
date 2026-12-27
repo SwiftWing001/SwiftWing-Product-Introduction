@@ -1,8 +1,8 @@
 # mLRS 快速上手指南
 
-欢迎使用 mLRS（micro Long Range System）！本指南是所有文档的总览入口，帮助您快速了解 mLRS 系统并导航到详细文档。
+从对频开始，再连接飞控。配置完成后，可通过蓝牙在手机地面站查看遥测数据。
 
----
+<div class="product-spec"><span><b>双向通信</b>遥控与数传</span><span><b>MAVLink</b>遥测数据</span><span><b>蓝牙</b>手机连接</span></div>
 
 ## 什么是 mLRS
 

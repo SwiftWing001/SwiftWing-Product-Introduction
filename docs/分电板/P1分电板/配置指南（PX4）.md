@@ -1,12 +1,15 @@
-# P1分电板 配置指南（PX4）
-## 飞控参数配置
-### 启用电压电流检测(CAN)
+# P1 接入 PX4
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 短接S2焊盘需修改</strong><br>
+先核对[焊盘和接线](使用说明.md)。根据 S2 的状态选择一种通信方式。
+
+## 飞控参数配置
+### DroneCAN 接入
+
+<div class="product-note">
+  <strong>S2 短接时，使用 DroneCAN 接口。</strong><br>
 </div>
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
+<div class="product-note">
   <strong>注意： 电流计仅支持经典 CAN，不支持 CAN FD 模式</strong><br>
 </div>
 
@@ -21,10 +24,10 @@ UAVCAN_ENABLE 设置为“Sensor Automatic Config”（传感器自动配置）
 UAVCAN_SUB_BAT 设置为“Raw data”（原始数据）
 ```
 
-### 启用电压电流检测(IIC)
+### I²C 接入
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 未短接S2焊盘需修改</strong><br>    
+<div class="product-note">
+  <strong>S2 断开时，使用 I²C 接口。</strong><br>
 </div>
 
 * PX4官方暂不支持 如果有需求 联系飞控厂家技术编译添加INA228驱动的固件
@@ -41,7 +44,7 @@ SENS_EN_INA228 设置为 Enabled（启用）
 2. 下滑找到”Component+编号“选项卡，点击进入
 3. 修改所需参数并保存
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
+<div class="product-note">
   <strong>注意： 每次飞控重启后编号会改变，同时在"Component"下能够找到“BATT”参数，即为CAN分电板设备参数</strong><br>
 </div>
 

@@ -1,4 +1,4 @@
-# mavlink遥控器设置
+# ELRS MAVLink 遥控器设置
 * 进入背包选项
 
 ![1779951544078](image/mavlink回传/1779951544078.png)

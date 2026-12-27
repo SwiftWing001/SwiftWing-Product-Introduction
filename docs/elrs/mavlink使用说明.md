@@ -1,4 +1,4 @@
-# SwiftWing Elrs 2.4GHz mavlink使用说明
+# SwiftWing ELRS 2.4 GHz MAVLink 使用说明
 
 * 迅翼|ELRS Nano2.4G接收机,基于ExpressLRS项目。出厂固件版本为4.0.1，使用方式与ExpressLRS官方手册相同。
 
@@ -65,4 +65,3 @@ MAVLink（Micro Air Vehicle Link）是一种轻量级的开源通信协议，专
 使用 MAVLink 模式前，请确保发射机模块（遥控器）、内嵌 TX-Backpack（如使用 WiFi 转发）和迅翼|ELRS Nano2.4G接收机均已升级至最新稳定版（接收机/发射机 ≥ v3.5.0，TX Backpack ≥ v1.5.0）。
 
 * 注意：迅翼|ELRS Nano2.4G接收机出厂默认为4.0.1版本，遥控器信号为SBUS模式。
-

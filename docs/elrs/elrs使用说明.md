@@ -1,8 +1,10 @@
-# SwiftWing Elrs 2.4GHz nano使用说明
+# SwiftWing ELRS 2.4 GHz Nano 使用说明
 
-* 迅翼|ELRS Nano2.4G接收机,基于ExpressLRS项目。出厂固件版本为4.0.1，使用方式与ExpressLRS官方手册相同。
+迅翼 ELRS Nano 接收机基于 ExpressLRS 项目。本指南对应出厂固件 4.0.1。
 
-## ExpressLRS项目说明
+<div class="product-spec"><span><b>2.4 GHz</b>工作频段</span><span><b>CRSF / SBUS</b>遥控输出</span><span><b>MAVLink</b>数据回传</span></div>
+
+## ExpressLRS 项目说明
 
 ExpressLRS 是一个开源的高性能无线电控制链路项目，专为遥控模型和无人机竞速（FPV）场景设计。它基于 Semtech 的 SX127x 和 SX1280 LoRa 射频芯片，搭配 Espressif 或 STM32 微处理器，通过优化空中数据包结构，在极低延迟和超远距离之间取得了业界领先的平衡。
 
@@ -61,4 +63,3 @@ ExpressLRS 拥有庞大的硬件生态，覆盖从微型接收机到高功率发
 - **TX Backpack 固件**：使用 WiFi 转发功能时需更新至 v1.5.0 及以上，可参考 Transmitter Backpack Firmware Guide。
 - **EdgeTX/OpenTX**：使用 MAVLink 模式时，遥控器系统建议使用 EdgeTX 2.8 及以上版本，以获得更好的 CRSF/MAVLink 支持。
 - **绑定短语**：不同模式下均需保证遥控器与接收机的绑定短语完全一致，否则无法对频。
-

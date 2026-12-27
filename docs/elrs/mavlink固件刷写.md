@@ -1,4 +1,4 @@
-# mavlink固件刷写
+# ELRS MAVLink 固件刷写
 
 ## 遥控器固件下载
 
@@ -40,11 +40,11 @@
 
 **遥控器高频头Wifi**
 
-<img src="image/mavlink回传/1785309630323.png" width="400">
+![ELRS 固件刷写界面一](image/mavlink回传/1785309630323.png)
 
 **遥控器背包Wifi**
 
-<img src="image/mavlink回传/1785309682488.png" width="400">
+![ELRS 固件刷写界面二](image/mavlink回传/1785309682488.png)
 
 * 选择对应下载好的固件进行升级
 
@@ -85,6 +85,3 @@
 
 
 ![1785308586168](image/mavlink回传/1785308586168.png)
-
-
-

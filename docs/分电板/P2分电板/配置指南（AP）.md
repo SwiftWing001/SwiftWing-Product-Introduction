@@ -1,7 +1,5 @@
 # P2 接入 ArduPilot
 
-<div class="p2-guide"></div>
-
 在 Mission Planner 中配置前，先检查 [S2 焊盘和接口线序](使用说明.md)。**S2 短接走 DroneCAN，断开走 I²C**。只需完成对应的一组设置。
 
 下文以第一块电池为例。若 P2 对应第二块电池，使用 `BATT2_` 开头的参数。电池编号和 CAN 端口编号相互独立。

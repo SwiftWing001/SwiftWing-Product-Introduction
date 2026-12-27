@@ -1,12 +1,15 @@
-# P1分电板 配置指南（ArduPilot）
+# P1 接入 ArduPilot
+
+先核对[焊盘和接线](使用说明.md)。根据 S2 的状态选择一种通信方式。
+
 ## 飞控参数配置
 
-### 启用电压电流检测(CAN)
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 短接S2焊盘需修改</strong><br>
+### DroneCAN 接入
+<div class="product-note">
+  <strong>S2 短接时，使用 DroneCAN 接口。</strong><br>
 </div>
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
+<div class="product-note">
   <strong>注意： 电流计仅支持经典 CAN，不支持 CAN FD 模式</strong><br>
 </div>
 
@@ -24,23 +27,23 @@ CAN_P2_DRIVER=1 (接CAN总线2)
 BATTx_MONITOR=8 (DroneCAN-BatteryInfo)
 BATTx_OPTIONS=1
 ```
-### 启用电压电流检测(IIC)
+### I²C 接入
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 未短接S2焊盘需修改</strong><br>
+<div class="product-note">
+  <strong>S2 断开时，使用 I²C 接口。</strong><br>
 </div>
 
 ![1787800960796](image/配置指南（AP）/1787800960796.png)
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 需将”BATTx_MONITOR=21“设置写入飞控后重启才可修改下面参数</strong><br>
+<div class="product-note">
+  <strong>先写入 BATTx_MONITOR = 21 并重启飞控，再设置总线和地址。</strong><br>
 </div>
 
 ![1787801050136](image/配置指南（AP）/1787801050136.png)
 
 ```
 BATTx_MONITOR=21 (INA22X-BatteryInfo)
-BATT _I2C_BUS=1
+BATT_I2C_BUS=1
 BATT_I2C_ADDR=0
 ```
 
