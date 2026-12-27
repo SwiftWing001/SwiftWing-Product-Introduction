@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/SwiftWing-Product-Introduction/SwiftWing_E1_%E4%BA%A4%E6%8D%A2%E6%9C%BA/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%8E%A5%E7%BA%BF/" />
       <link rel="shortcut icon" href="../../img/favicon.ico" />
-    <title>硬件接口与接线 - SwiftWing 产品介绍 文档</title>
+    <title>接口线序图与接线 - SwiftWing 产品介绍 文档</title>
     <link rel="stylesheet" href="../../css/theme.css" />
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -14,7 +14,7 @@
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u786c\u4ef6\u63a5\u53e3\u4e0e\u63a5\u7ebf";
+        var mkdocs_page_name = "\u63a5\u53e3\u7ebf\u5e8f\u56fe\u4e0e\u63a5\u7ebf";
         var mkdocs_page_input_path = "SwiftWing_E1_\u4ea4\u6362\u673a\\\u786c\u4ef6\u63a5\u53e3\u4e0e\u63a5\u7ebf.md";
         var mkdocs_page_url = "/SwiftWing-Product-Introduction/SwiftWing_E1_%E4%BA%A4%E6%8D%A2%E6%9C%BA/%E7%A1%AC%E4%BB%B6%E6%8E%A5%E5%8F%A3%E4%B8%8E%E6%8E%A5%E7%BA%BF/";
       </script>
@@ -99,27 +99,31 @@
               <ul class="current">
                   <li class="toctree-l1 current"><a class="reference internal current" >E1 以太网交换机</a>
     <ul class="current">
-                <li class="toctree-l2"><a class="reference internal" href="../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/">产品介绍</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/">产品与规格</a>
                 </li>
-                <li class="toctree-l2 current"><a class="reference internal current" href="#">硬件接口与接线</a>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">接口线序图与接线</a>
     <ul class="current">
-    <li class="toctree-l3"><a class="reference internal" href="#_1">识别带壳版的接口与指示灯</a>
+    <li class="toctree-l3"><a class="reference internal" href="#_1">正对板端插座，从左向右读</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#_2">一、电源接口</a>
-    </li>
-    <li class="toctree-l3"><a class="reference internal" href="#_3">二、以太网接口</a>
+    <li class="toctree-l3"><a class="reference internal" href="#1-u2">1. 核对反向线，再接 U2</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#gh125">连接 GH1.25 网口设备</a>
+    <li class="toctree-l4"><a class="reference internal" href="#_2">线头从哪一面看？</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#rj45">连接 RJ45 网口设备</a>
+    <li class="toctree-l4"><a class="reference internal" href="#_3">反向线另一端怎么接？</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#_4">接电前怎么检查？</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#_4">三、安装与布线</a>
+    <li class="toctree-l3"><a class="reference internal" href="#2-eth1eth4">2. 接 ETH1–ETH4 网线</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#3">3. 对照俯视图找网口和灯位</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#4">4. 上电前复查</a>
     </li>
     </ul>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">指示灯、组网与排障</a>
                 </li>
     </ul>
                   </li>
@@ -251,7 +255,7 @@
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">通信与网络</li>
           <li class="breadcrumb-item">E1 以太网交换机</li>
-      <li class="breadcrumb-item active">硬件接口与接线</li>
+      <li class="breadcrumb-item active">接口线序图与接线</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -260,154 +264,127 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="swiftwing-e1">SwiftWing E1 硬件接口与接线</h1>
-<p>E1 提供 <strong>1 个电源接口和 4 个以太网接口</strong>，连接器均为 GH1.25 4Pin。准备好与当前板卡匹配的插头和线束，断电后接线。</p>
+                <h1 id="e1">E1 接口线序图与接线</h1>
+<p><strong>先断电。单口侧是 U2 电源输入，两侧双口都是 ETH 网口。</strong> 五个插座外形相同，5 V 只能接 U2。</p>
+<p><a id="e1-pinout"></a></p>
+<h2 id="_1">正对板端插座，从左向右读</h2>
+<p>四个导光点朝上，裸板的白色插座在 PCB 上方。<strong>水平转动机身，不要翻面。</strong> 每次正对一个插座开口，左起数 1、2、3、4 脚。</p>
+<p><a href="../image/e1-pinout.png"><img alt="E1 接口正视图，单口为 U2，双口为以太网。上图为网口针脚，下图为电源针脚。" src="../image/e1-pinout.png" /></a></p>
+<table class="e1-pins" aria-label="正对 E1 板端插座，针号从左到右">
+<thead><tr><th scope="col">板端插座</th><th scope="col">1 脚</th><th scope="col">2 脚</th><th scope="col">3 脚</th><th scope="col">4 脚</th></tr></thead>
+<tbody>
+<tr><th scope="row">ETH1–ETH4</th><td>TX+</td><td>TX−</td><td>RX+</td><td>RX−</td></tr>
+<tr><th scope="row">U2 电源</th><td>+5 V</td><td>+5 V</td><td>GND</td><td>GND</td></tr>
+</tbody></table>
+
+<p><a href="../image/e1-pinout.png">打开高清线序与灯位原图</a>　·　<a href="#e1-port-map">查看各网口的位置</a></p>
 <div class="admonition warning">
-<p class="admonition-title">接线前确认</p>
-<p>电源口与网络口外形相似，用途和线序不同。请先按实物丝印识别接口，再核对 Pin 1；不要仅凭插头外形或线色连接。模块使用 <strong>5 V</strong>，不能直接接入 12 V 或动力电池。</p>
+<p class="admonition-title">不要把板端图直接套到线头上</p>
+<p>上表的左右方向只适用于设备上的插座。从线头的插合面看，方向可能相反。请在断电时逐芯测通，不能靠线色判断。若无法确认哪一脚是正极，先不要上电。</p>
 </div>
 
+<h2 id="1-u2">1. 核对反向线，再接 U2</h2>
+<h3 id="_2">线头从哪一面看？</h3>
+<p>将断电的线头按实际插入姿势对准 U2，插合面朝向插座，<strong>线材引出侧朝向自己</strong>。保持这个方向，左边第一根对应 U2 的 1 脚。先标记这一根，再把线束从两端设备上取下测通。</p>
+<h3 id="_3">反向线另一端怎么接？</h3>
+<p>下表只适用于已确认的 <strong>1↔4、2↔3</strong> 四芯反向线。按列从上往下看，例如 U2 的 1 脚连到供电端的 4 脚，这一芯应为 +5 V。</p>
+<table>
+<thead>
+<tr>
+<th>逐芯核对</th>
+<th>第 1 芯</th>
+<th>第 2 芯</th>
+<th>第 3 芯</th>
+<th>第 4 芯</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U2 针号</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>供电端针号</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>应接信号</td>
+<td>+5 V</td>
+<td>+5 V</td>
+<td>GND</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<p><strong>供电端按它自己的接口图编号。</strong> 如果供电设备的 1、2 脚也输出 +5 V，3、4 脚也是 GND，这根反向线直接对插就会接反。请换用线序匹配的线束。</p>
+<h3 id="_4">接电前怎么检查？</h3>
+<ol>
+<li><strong>断电测通。</strong> 用万用表通断档逐芯核对上表四列，确认两根正极线和两根地线都正确。无法辨认对端针号、没有合适测试点或导通关系不符时，停止接线。</li>
+<li><strong>单独验电。</strong> 线束先不接 E1。把万用表切到直流电压档后再接通供电端，在有绝缘防护的测试点核对两路 +5 V 和两路 GND。红表笔接预定正极、黑表笔接地，应读到约 <strong>+5 V</strong>。不要把裸表笔挤进相邻针孔。</li>
+<li><strong>断电插入。</strong> 如果电压为负或不符，先排查，禁止接入。确认正确后关掉电源，把线束插到<a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E5%B8%A6%E5%A3%B3_02.png">单口侧的 U2</a>。不要接 12 V 或直接接动力电池。保持断电，继续接网线。</li>
+</ol>
+<h2 id="2-eth1eth4">2. 接 ETH1–ETH4 网线</h2>
+<p>先选两个网口，分别接电脑和目标设备。四个网口线序一致，没有指定的电脑专用口。E1 网口只传输数据，电脑、飞控、图传或传感器都要按各自要求供电。</p>
+<ul>
+<li><strong>对端是 GH1.25 四针口</strong>　先确认是以太网接口，再比对两端定义和线束导通关系。E1 的 1、2 脚为 TX 差分对，3、4 脚为 RX 差分对。每对保持成对走线并核对正负极。不能直接接 CAN、UART 或电源口。</li>
+<li><strong>对端是 RJ45 网口</strong>　套装中的双头 GH1.25 线不能直接插入电脑的 RJ45 网口。请使用与 E1 针序匹配的 GH1.25 转 RJ45 以太网线束或转接板。上面的 1–4 脚仅指 E1 插座，不能照抄成 RJ45 的 1–4 脚。</li>
+<li><strong>不确定线束是否匹配</strong>　先取得对端接口图。缺少定义时请提供对端型号、插座正面照片和线束两端照片给技术支持，确认后再接线。</li>
+</ul>
 <p><a id="e1-port-map"></a></p>
-<h2 id="_1">识别带壳版的接口与指示灯</h2>
-<p>将顶壳朝上，转到<strong>单口电源窗在右、一个双网口窗朝向自己</strong>的位置，对照下图。靠近自己的两个网口从左到右为 <strong>ETH1、ETH2</strong>。左侧两个网口从远到近为 <strong>ETH3、ETH4</strong>。右侧单口为 <strong>U2，5 V 直流输入</strong>。</p>
-<p><a href="../image/E1%E5%B8%A6%E5%A3%B3%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%AF%BC%E5%85%89%E6%9F%B1.png"><img alt="E1 V4.1 顶壳俯视，标出四个网口、右侧电源口以及各网口对应的顶面导光柱" src="../image/E1%E5%B8%A6%E5%A3%B3%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%AF%BC%E5%85%89%E6%9F%B1.png" /></a></p>
+<h2 id="3">3. 对照俯视图找网口和灯位</h2>
+<p>下图用于定位插座和黄灯。把顶壳朝上，<strong>U2 单口放右边</strong>，让一排双网口靠近自己。此时近侧从左到右是 ETH1、ETH2，左侧从远到近是 ETH3、ETH4。看针脚时请转回<a href="#e1-pinout">插座正视图</a>。</p>
+<p><a href="../image/E1%E5%B8%A6%E5%A3%B3%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%AF%BC%E5%85%89%E6%9F%B1.png"><img alt="E1 V4.1 俯视图，U2 在右，ETH1 和 ETH2 在下，ETH3 和 ETH4 在左" src="../image/E1%E5%B8%A6%E5%A3%B3%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%AF%BC%E5%85%89%E6%9F%B1.png" /></a></p>
 <table>
 <thead>
 <tr>
 <th>网口</th>
+<th>俯视位置</th>
 <th>板上插座</th>
-<th>对应的黄色指示灯</th>
+<th>对应黄灯</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>ETH1</td>
+<td>近侧左边</td>
 <td>U6</td>
-<td>图中 1 灯（LED4）</td>
+<td>LED4</td>
 </tr>
 <tr>
 <td>ETH2</td>
+<td>近侧右边</td>
 <td>U8</td>
-<td>图中 2 灯（LED5）</td>
+<td>LED5</td>
 </tr>
 <tr>
 <td>ETH3</td>
+<td>左侧较远</td>
 <td>U11</td>
-<td>图中 3 灯（LED2）</td>
+<td>LED2</td>
 </tr>
 <tr>
 <td>ETH4</td>
+<td>左侧较近</td>
 <td>U12</td>
-<td>图中 4 灯（LED3）</td>
+<td>LED3</td>
 </tr>
 </tbody>
 </table>
-<p>这四处导光柱分别显示对应网口的状态。使用裸板版时，可放大查看<a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E8%A3%B8%E6%9D%BF_03.png">裸板接口面</a>，用同侧插座的数量区分网口和电源口。</p>
-<h2 id="_2">一、电源接口</h2>
-<p><a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E5%B8%A6%E5%A3%B3_02.png"><img alt="E1 带壳版供电侧斜视，单口壳窗内是 U2 电源插座" src="../image/%E9%A2%84%E8%A7%88/%E5%B8%A6%E5%A3%B3_02.webp" /></a></p>
-<p>在带壳版的单口壳窗内找到 <strong>U2</strong>，使用稳定的 <strong>5 V 直流电源</strong>。下表按 U2 的板端针号列出。</p>
-<table>
-<thead>
-<tr>
-<th>针脚</th>
-<th>信号</th>
-<th>接线</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Pin 1</td>
-<td>VCC</td>
-<td>+5 V</td>
-</tr>
-<tr>
-<td>Pin 2</td>
-<td>VCC</td>
-<td>+5 V</td>
-</tr>
-<tr>
-<td>Pin 3</td>
-<td>GND</td>
-<td>电源负极</td>
-</tr>
-<tr>
-<td>Pin 4</td>
-<td>GND</td>
-<td>电源负极</td>
-</tr>
-</tbody>
-</table>
-<p>供电侧图片用于识别单口壳窗。板端针号和线端插头的观察方向可能相反。接电前按 U2 的 Pin 1 和线束两端定义核对正负极，无法辨认时先确认线束导通关系。</p>
-<ol>
-<li>电源断开时，核对电源口和线束正负极。</li>
-<li>用万用表确认供电端为 5 V，再连接模块。</li>
-<li>四口接入静态实测为 <strong>0.32 W / 64 mA</strong>，四口全负载本轮实测最大为 <strong>0.58 W / 116 mA</strong>，两者均为 5 V 输入；电源选型还需为启动和线缆压降预留余量。</li>
-</ol>
-<h2 id="_3">二、以太网接口</h2>
-<p>4 个网络接口各包含两组差分信号对，用于 10/100 Mbps 以太网通信。设计资料中的端口连接器位号为 <strong>U6、U8、U11、U12</strong>，本教程用 ETH1～ETH4 表示四路端口。</p>
-<p><a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E5%B8%A6%E5%A3%B3_05.png"><img alt="正对 E1 带壳双网口的配合面，顶壳朝上，左侧 ETH1，右侧 ETH2" src="../image/%E9%A2%84%E8%A7%88/%E5%B8%A6%E5%A3%B3_05.webp" /></a></p>
-<p>上图正对板端插座的插入口，顶壳朝上。左座为 <strong>ETH1</strong>，右座为 <strong>ETH2</strong>。按此图的观察方向，这两个插座各自从左到右均为 <strong>Pin 1、2、3、4</strong>。下表的信号定义适用于全部四个 E1 网口。</p>
-<table>
-<thead>
-<tr>
-<th>板端针号</th>
-<th>E1 网口标识</th>
-<th>设计资料中的差分对</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Pin 1</td>
-<td><strong>TX+</strong></td>
-<td>A+</td>
-</tr>
-<tr>
-<td>Pin 2</td>
-<td><strong>TX-</strong></td>
-<td>A−</td>
-</tr>
-<tr>
-<td>Pin 3</td>
-<td><strong>RX+</strong></td>
-<td>B+</td>
-</tr>
-<tr>
-<td>Pin 4</td>
-<td><strong>RX-</strong></td>
-<td>B−</td>
-</tr>
-</tbody>
-</table>
-<p>TX/RX 为本版 E1 板端标识。配套反向线按两端各自的针号对应 <strong>1↔4、2↔3、3↔2、4↔1</strong>。查看线端时先辨认锁扣与观察面。制作 GH 转 RJ45 或其他设备转接线时，另查对端针号并逐芯测通，勿以线色代替针号。</p>
-<h3 id="gh125">连接 GH1.25 网口设备</h3>
-<ol>
-<li>确认对端是真正的以太网接口，并查阅其针脚定义。</li>
-<li>逐一核对两组差分对及极性，使用匹配线束连接。</li>
-<li>保持每组差分对成对布线，避免把 A/B 两对拆开混接。</li>
-</ol>
-<h3 id="rj45">连接 RJ45 网口设备</h3>
-<ol>
-<li>准备与 E1 线序匹配的 <strong>GH1.25 转 RJ45 以太网线束 / 转接板</strong>。</li>
-<li>GH1.25 端接 E1 网络口，RJ45 端接电脑、路由器或其他以太网设备。</li>
-<li>普通 RJ45 网线无法直接插入板卡 GH1.25 接口；转接线也不能按其他产品的同外形接口线序直接套用。</li>
-</ol>
-<p>网口传输以太网数据，各设备分别供电。CAN、UART 等接口即使使用相同外形的插头，也不能直接接入 E1 网络口。</p>
-<h2 id="_4">三、安装与布线</h2>
-<p><a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E5%B8%A6%E5%A3%B3_04.png"><img alt="带壳版底面四角的黑色 M2×8 内六角螺丝" src="../image/%E9%A2%84%E8%A7%88/%E5%B8%A6%E5%A3%B3_04.webp" /></a></p>
-<p>带壳版的四颗黑色 <strong>M2×8 内六角螺丝</strong>从下壳底部向上紧固上下壳。翻回顶面后看到的四处圆点为网口导光柱。</p>
-<ul>
-<li>按对应形态预留安装空间：裸板模块 <strong>30 × 30 × 8.3 mm</strong>，带外壳整机 <strong>33 × 33 × 13.3 mm</strong>；另行预留插头、线束弯曲及插拔空间。</li>
-<li>使用合适支架或绝缘固定结构，避免金属件接触焊点；固定孔尺寸和孔距以实物机械图为准。</li>
-<li>线束固定在结构件上，给插头留出应力释放，避免连接器直接承受拉力。</li>
-<li>设备内部布线尽量远离大电流线、电机和强干扰源，避免挤压和反复折弯。</li>
-</ul>
-<p>接线完成后，继续按<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>上电并检查通信。</p>
+<p><a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E8%A3%B8%E6%9D%BF_03.png">裸板接口分布</a>　·　<a href="../image/%E4%BA%A7%E5%93%81%E5%9B%BE/%E5%B8%A6%E5%A3%B3_05.png">ETH1、ETH2 正面近照</a></p>
+<h2 id="4">4. 上电前复查</h2>
+<p>确认 5 V 只接 U2、网线只接 ETH、没有短路或松动，再给 E1 和两台终端分别上电。出现异常发热或异味时立即断电。接下来按<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/#e1-link-act">黄灯状态与组网测试</a>检查两个端口。</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/" class="btn btn-neutral float-left" title="产品介绍"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/" class="btn btn-neutral float-right" title="使用说明">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/" class="btn btn-neutral float-left" title="产品与规格"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/" class="btn btn-neutral float-right" title="指示灯、组网与排障">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
