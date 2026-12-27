@@ -5,15 +5,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/SwiftWing-Product-Introduction/%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>配置指南（PX4） - SwiftWing 产品介绍 文档</title>
+    <title>PX4 配置 - SwiftWing 产品介绍 文档</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
         <link href="../../../stylesheets/rtk.css" rel="stylesheet" />
+        <link href="../../../stylesheets/p2.css" rel="stylesheet" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u914d\u7f6e\u6307\u5357\uff08PX4\uff09";
+        var mkdocs_page_name = "PX4 \u914d\u7f6e";
         var mkdocs_page_input_path = "\u5206\u7535\u677f\\P2\u5206\u7535\u677f\\\u914d\u7f6e\u6307\u5357\uff08PX4\uff09.md";
         var mkdocs_page_url = "/SwiftWing-Product-Introduction/%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/";
       </script>
@@ -128,29 +129,27 @@
                 </li>
     </ul>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" >迅翼 P2无人机分电板</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" >迅翼 P2 无人机分电板</a>
     <ul class="current">
-                <li class="toctree-l2"><a class="reference internal" href="../0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">概述</a>
+                <li class="toctree-l2"><a class="reference internal" href="../0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">产品与规格</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">安装与接线</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot 配置</a>
                 </li>
-                <li class="toctree-l2 current"><a class="reference internal current" href="#">配置指南（PX4）</a>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">PX4 配置</a>
     <ul class="current">
-    <li class="toctree-l3"><a class="reference internal" href="#_1">飞控参数配置</a>
+    <li class="toctree-l3"><a class="reference internal" href="#dronecan">DroneCAN 接入</a>
         <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#can">启用电压电流检测(CAN)</a>
+    <li class="toctree-l4"><a class="reference internal" href="#1-can">1. 启用 CAN 和电池数据订阅</a>
     </li>
-    <li class="toctree-l4"><a class="reference internal" href="#iic">启用电压电流检测(IIC)</a>
+    <li class="toctree-l4"><a class="reference internal" href="#2-p2">2. 在 P2 组件中设置电池参数</a>
     </li>
         </ul>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#_2">分电板参数配置</a>
-        <ul>
-    <li class="toctree-l4"><a class="reference internal" href="#can_1">修改电池参数（CAN）</a>
+    <li class="toctree-l3"><a class="reference internal" href="#i2c">I²C 接入</a>
     </li>
-        </ul>
+    <li class="toctree-l3"><a class="reference internal" href="#_1">检查读数</a>
     </li>
     </ul>
                 </li>
@@ -240,8 +239,8 @@
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">产品介绍</li>
-          <li class="breadcrumb-item">迅翼 P2无人机分电板</li>
-      <li class="breadcrumb-item active">配置指南（PX4）</li>
+          <li class="breadcrumb-item">迅翼 P2 无人机分电板</li>
+      <li class="breadcrumb-item active">PX4 配置</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -250,56 +249,71 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="p2-px4">P2 分电板配置指南（PX4）</h1>
-<h2 id="_1">飞控参数配置</h2>
-<h3 id="can">启用电压电流检测(CAN)</h3>
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 短接S2焊盘需修改</strong><br>
-</div>
+                <h1 id="p2-px4">P2 接入 PX4</h1>
+<div class="p2-guide"></div>
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 电流计仅支持经典 CAN，不支持 CAN FD 模式</strong><br>
-</div>
-
-<ul>
-<li>启用电压电流检测需设置控制器参数。将控制器连接至 QGroundControl（QGC）地面站，在全部参数表中设置以下参数，写入后重启控制器：</li>
-</ul>
-<p><img alt="1787470396833" src="../image/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/1787470396833.png" /></p>
-<p><img alt="1787470352320" src="../image/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/1787470352320.png" /></p>
-<pre><code>UAVCAN_ENABLE 设置为“Sensor Automatic Config”（传感器自动配置）
-UAVCAN_SUB_BAT 设置为“Raw data”（原始数据）
-</code></pre>
-<h3 id="iic">启用电压电流检测(IIC)</h3>
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 未短接S2焊盘需修改</strong><br>
-</div>
-
-<ul>
-<li>PX4官方暂不支持 如果有需求 联系飞控厂家技术编译添加INA228驱动的固件</li>
-</ul>
-<pre><code>SENS_EN_INA228 设置为 Enabled（启用）
-</code></pre>
-<h2 id="_2">分电板参数配置</h2>
-<h3 id="can_1">修改电池参数（CAN）</h3>
-<p>P2 支持 4–6S 电池，电流计默认按 6S 配置。使用 4S 或 5S 电池时，将分电板的 <code>BATT_SERIAL_NUM</code> 分别设为 <code>4</code> 或 <code>5</code>。</p>
+<p>先按<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">安装与接线</a>检查 S2。<strong>短接 S2 使用 DroneCAN，断开 S2 使用 I²C</strong>。若不确定飞控固件是否包含 INA228 驱动，建议使用 DroneCAN。</p>
+<h2 id="dronecan">DroneCAN 接入</h2>
+<p>确认 P2 红灯常亮，飞控端口使用经典 CAN。P2 不支持 CAN FD。将飞控连接至 QGroundControl（QGC），打开「飞行器设置 → 参数」。</p>
+<h3 id="1-can">1. 启用 CAN 和电池数据订阅</h3>
+<p>在飞控参数中依次搜索下列两项。保存后重启飞控，再重新连接 QGC。</p>
+<table>
+<thead>
+<tr>
+<th>飞控参数</th>
+<th>选择项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UAVCAN_ENABLE</code></td>
+<td>Sensors Automatic Config（传感器自动配置）</td>
+</tr>
+<tr>
+<td><code>UAVCAN_SUB_BAT</code></td>
+<td>Raw data（原始电池数据）</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="QGC 中的 UAVCAN_ENABLE 传感器自动配置" src="../image/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/1787470396833.png" /></p>
+<p><img alt="QGC 中的 UAVCAN_SUB_BAT 原始数据订阅" src="../image/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/1787470352320.png" /></p>
+<h3 id="2-p2">2. 在 P2 组件中设置电池参数</h3>
+<p>在 QGC 参数列表中展开 <strong>Component + 编号</strong>。重启后编号可能变化，请通过设备信息和下方两个参数确认选中的是 P2。</p>
+<table>
+<thead>
+<tr>
+<th>P2 组件参数</th>
+<th>如何填写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BATT_SERIAL_NUM</code></td>
+<td>默认按 6S 配置。使用 4S、5S、6S 时分别填 4、5、6</td>
+</tr>
+<tr>
+<td><code>BATT_CAPACITY</code></td>
+<td>电池标称容量，单位 mAh。例如 10 Ah 填 10000</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="QGC 组件列表中的 P2 电池参数" src="../image/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/1787472412365.png" /></p>
+<p>保存后重新读取，确认串数和容量与电池标签一致。</p>
+<h2 id="i2c">I²C 接入</h2>
+<p>此路径要求飞控固件包含 INA228 驱动。断电后断开 S2，按<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">接口线序</a>连接 I²C，确认飞控供电正常。</p>
+<p>在 QGC 中搜索 <code>SENS_EN_INA228</code>。若固件提供该项，设为 <strong>Enabled</strong>，保存并重启。若找不到该项，请向飞控厂商确认固件支持情况，或断电后改用 DroneCAN。I²C 模式无需设置上面的 CAN 订阅和组件参数。</p>
+<h2 id="_1">检查读数</h2>
 <ol>
-<li>打开QGC参数配置页面</li>
-<li>下滑找到”Component+编号“选项卡，点击进入（每次飞控重启后编号会改变）</li>
-<li>修改所需参数并保存</li>
+<li>在 QGC 飞行界面查看电池电压，与万用表在电池端测得的电压对照。</li>
+<li>保持电机停转，开启一台由 P2 供电的外设，观察电流变化。</li>
+<li>若 CAN 模式下无读数，先检查 P2 节点是否出现。没有节点时核对 S2、红灯和 CAN 线序。已有节点时复查电池订阅选项，并确认飞控已经重启。</li>
 </ol>
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 每次飞控重启后编号会改变，同时在"Component"下能够找到“BATT”参数，即为CAN分电板设备参数</strong><br>    
-</div>
-
-<p><img alt="1787472412365" src="../image/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/1787472412365.png" /></p>
-<pre><code>BATT_CAPACITY=电池容量（单位：mAh）
-BATT_SERIAL_NUM=电池节数
-</code></pre>
+<p>不同固件可用的参数有所差异，详见 <a href="https://docs.px4.io/main/en/advanced_config/parameter_reference">PX4 参数参考</a>。</p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
-        <a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/" class="btn btn-neutral float-left" title="配置指南（AP）"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/" class="btn btn-neutral float-left" title="ArduPilot 配置"><span class="icon icon-circle-arrow-left"></span> Previous</a>
         <a href="../../../%E7%A9%BA%E9%80%9F/1_%E8%BF%85%E7%BF%BCMS4525DO%E7%A9%BA%E9%80%9F%E8%AE%A1/" class="btn btn-neutral float-right" title="概述">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 

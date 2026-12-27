@@ -5,15 +5,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="author" content="SwiftWing 团队" /><link rel="canonical" href="https://swiftwing001.github.io/SwiftWing-Product-Introduction/%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/" />
       <link rel="shortcut icon" href="../../../img/favicon.ico" />
-    <title>概述 - SwiftWing 产品介绍 文档</title>
+    <title>产品与规格 - SwiftWing 产品介绍 文档</title>
     <link rel="stylesheet" href="../../../css/theme.css" />
     <link rel="stylesheet" href="../../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
         <link href="../../../stylesheets/rtk.css" rel="stylesheet" />
+        <link href="../../../stylesheets/p2.css" rel="stylesheet" />
     
       <script>
         // Current page data
-        var mkdocs_page_name = "\u6982\u8ff0";
+        var mkdocs_page_name = "\u4ea7\u54c1\u4e0e\u89c4\u683c";
         var mkdocs_page_input_path = "\u5206\u7535\u677f\\P2\u5206\u7535\u677f\\0_P2\u65e0\u4eba\u673a\u5206\u7535\u677f.md";
         var mkdocs_page_url = "/SwiftWing-Product-Introduction/%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/";
       </script>
@@ -128,23 +129,25 @@
                 </li>
     </ul>
                   </li>
-                  <li class="toctree-l1 current"><a class="reference internal current" >迅翼 P2无人机分电板</a>
+                  <li class="toctree-l1 current"><a class="reference internal current" >迅翼 P2 无人机分电板</a>
     <ul class="current">
-                <li class="toctree-l2 current"><a class="reference internal current" href="#">概述</a>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">产品与规格</a>
     <ul class="current">
-    <li class="toctree-l3"><a class="reference internal" href="#_1">整板规格</a>
+    <li class="toctree-l3"><a class="reference internal" href="#_1">各路能带多大负载？</a>
     </li>
-    <li class="toctree-l3"><a class="reference internal" href="#_2">供电接口</a>
+    <li class="toctree-l3"><a class="reference internal" href="#_2">电池与安装条件</a>
     </li>
     <li class="toctree-l3"><a class="reference internal" href="#_3">电源监测</a>
     </li>
+    <li class="toctree-l3"><a class="reference internal" href="#_4">随板配件</a>
+    </li>
     </ul>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">安装与接线</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot 配置</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">配置指南（PX4）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">PX4 配置</a>
                 </li>
     </ul>
                   </li>
@@ -232,8 +235,8 @@
   <ul class="wy-breadcrumbs">
     <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">产品介绍</li>
-          <li class="breadcrumb-item">迅翼 P2无人机分电板</li>
-      <li class="breadcrumb-item active">概述</li>
+          <li class="breadcrumb-item">迅翼 P2 无人机分电板</li>
+      <li class="breadcrumb-item active">产品与规格</li>
     <li class="wy-breadcrumbs-aside">
     </li>
   </ul>
@@ -243,8 +246,53 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="p2">迅翼 P2 无人机分电板</h1>
-<p>P2 为 Y3 垂起和双发固定翼无人机分配电池电源，同时测量电池电压和电流。飞控可通过 DroneCAN 读取电源数据，机板还为舵机、机载计算机和图传提供可选电压输出。</p>
-<h2 id="_1">整板规格</h2>
+<div class="p2-guide"></div>
+
+<p>P2 把一块动力电池的电源分配给电调、飞控、舵机、机载电脑和图传。飞控通过 DroneCAN 或 I²C 读取电池电压和整机电流。图传和机载电脑可分别选压，例如同时使用 <strong>12 V 图传和 5 V 机载电脑</strong>。</p>
+<p><img alt="P2 分电板元件面斜视渲染图" src="../image/v14/p2.png" /></p>
+<div class="p2-spec"><span><b>4–6S</b>电池串数</span><span><b>120 A</b>最大输入电流</span><span><b>100 × 40 mm</b>板面尺寸</span></div>
+
+<p><strong>首次安装</strong>　先核对下方负载表，再按<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">安装与接线</a>设置焊盘、测量输出。接好飞控后，选择 <a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot</a> 或 <a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">PX4</a> 配置电池监测。</p>
+<h2 id="_1">各路能带多大负载？</h2>
+<p>按设备允许的电压选档，再把同一路上所有设备的持续电流相加。舵机同时动作、图传启动时还要核对峰值。</p>
+<table>
+<thead>
+<tr>
+<th>输出</th>
+<th>电压</th>
+<th>持续电流</th>
+<th>最大电流</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>飞控</td>
+<td>5 V</td>
+<td>3 A</td>
+<td>4.5 A</td>
+</tr>
+<tr>
+<td>舵机</td>
+<td>5 V / 8.4 V</td>
+<td>6 A</td>
+<td>10 A</td>
+</tr>
+<tr>
+<td>机载电脑、图传（各路）</td>
+<td>5 V</td>
+<td>3 A</td>
+<td>4.5 A</td>
+</tr>
+<tr>
+<td>机载电脑、图传（各路）</td>
+<td>12 V</td>
+<td>3 A</td>
+<td>4 A</td>
+</tr>
+</tbody>
+</table>
+<p><strong>120 A 是整板最大输入电流。</strong> 长时间运行不能按这个上限设计，也不能将各路最大值相加作为整板可用输出。电调接电池电压，选型时应核对电池满电电压。</p>
+<h2 id="_2">电池与安装条件</h2>
 <table>
 <thead>
 <tr>
@@ -254,80 +302,65 @@
 </thead>
 <tbody>
 <tr>
-<td>输入电压</td>
-<td>12.8–25.8 V</td>
+<td>电池</td>
+<td>4–6S，输入 12.8–25.8 V，电流计默认按 6S 配置</td>
 </tr>
 <tr>
-<td>电池串数</td>
-<td>4–6S，电流计默认按 6S 配置</td>
+<td>安装空间</td>
+<td>100 × 40 mm，含最高元件高 11.2 mm，另留插头和线束空间</td>
+</tr>
+<tr>
+<td>固定方式</td>
+<td>6 个直径 3 mm 的安装孔，使用 M3 螺钉</td>
 </tr>
 <tr>
 <td>工作温度</td>
 <td>−10 至 60 °C</td>
 </tr>
-<tr>
-<td>板面尺寸</td>
-<td>100 × 40 mm</td>
-</tr>
-<tr>
-<td>装配高度</td>
-<td>11.2 mm</td>
-</tr>
 </tbody>
 </table>
-<h2 id="_2">供电接口</h2>
+<p>以上输入范围和温度沿用本版 P2 的产品规格。使用不同批次的板卡时，请按随板资料核对。选电池时要同时检查串数和满电电压。</p>
+<h2 id="_3">电源监测</h2>
+<p>P2 测量电池端的总电流。要估算一台外设的耗电量，可在其余负载保持不变时，对比该设备开启前后的电流读数。</p>
 <table>
 <thead>
 <tr>
-<th>用电设备</th>
-<th>输出电压</th>
-<th>持续电流</th>
-<th>最大电流</th>
+<th>项目</th>
+<th>规格</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>飞控</td>
-<td>5.0 V，PX4 CAN POWER 接口（Molex 5025850670）</td>
-<td>3 A</td>
-<td>4.5 A</td>
+<td>监测量</td>
+<td>电压、电流、功率、电量和能量，地面站显示项取决于飞控固件</td>
 </tr>
 <tr>
-<td>舵机</td>
-<td>S1 断开为 5.0 V，短接为 8.4 V</td>
-<td>6 A</td>
-<td>10 A</td>
+<td>电流量程</td>
+<td>0–120 A，电流采样精度 ±2%</td>
 </tr>
 <tr>
-<td>机载计算机</td>
-<td>S3 断开为 5.0 V</td>
-<td>3 A</td>
-<td>4.5 A</td>
+<td>主控</td>
+<td>STM32L431xC，256 KB Flash</td>
 </tr>
 <tr>
-<td>机载计算机</td>
-<td>S3 短接为 12.0 V</td>
-<td>3 A</td>
-<td>4 A</td>
+<td>采样</td>
+<td>INA228AQDGSRQ1，20 位，配合合金采样电阻</td>
 </tr>
 <tr>
-<td>图传</td>
-<td>S4 断开为 5.0 V，短接为 12.0 V</td>
-<td>—</td>
-<td>—</td>
+<td>通信</td>
+<td>S2 短接选经典 CAN（DroneCAN），断开选 I²C</td>
 </tr>
 </tbody>
 </table>
-<p>焊盘位置、接线示例和安装孔位见<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>。</p>
-<h2 id="_3">电源监测</h2>
-<p>P2 采用 STM32L431xC 主控（256 KB Flash）和 20 位 INA228AQDGSRQ1 采样芯片，监测电池电压、电流、功率、电量和能量。电流测量范围为 0–120 A。电池电压采样精度为 +0.1%，电流采样精度为 ±2%。板上使用 Vishay 一体成形电感、合金采样电阻和 Murata 陶瓷电容。</p>
-<p>S2 焊盘选择 CAN 或 I²C。请按飞控平台查看<a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot 配置指南</a>或<a href="../%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">PX4 配置指南</a>。</p>
+<h2 id="_4">随板配件</h2>
+<p>包装内含 P2 分电板 1 块、飞控电源口接线 1 套（Molex 5025850670）和 470 μF / 50 V 直插电容 1 个。</p>
+<p>下一步：<a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">查看孔位、焊盘和接线顺序</a></p>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../../P1%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/" class="btn btn-neutral float-left" title="配置指南（PX4）"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/" class="btn btn-neutral float-right" title="使用说明">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/" class="btn btn-neutral float-right" title="安装与接线">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>

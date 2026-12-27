@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
         <link href="../../stylesheets/rtk.css" rel="stylesheet" />
+        <link href="../../stylesheets/p2.css" rel="stylesheet" />
     
       <script>
         // Current page data
@@ -148,15 +149,15 @@
                 </li>
     </ul>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" >迅翼 P2无人机分电板</a>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 P2 无人机分电板</a>
     <ul>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">概述</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">产品与规格</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">安装与接线</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot 配置</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">配置指南（PX4）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">PX4 配置</a>
                 </li>
     </ul>
                   </li>
@@ -381,7 +382,7 @@
 <h2 id="usb_1">USB 配置完成后拔线</h2>
 <p>拔掉移动端 USB 不会把差分路径改为移动端 Wi-Fi。本篇 CAN 接法的下一阶段链路仍是 <strong>基站 UDP → QGC → 飞控 MAVLink → CAN → 移动端</strong>；此阶段的实际接收检查见<a href="../%E5%B7%AE%E5%88%86%E4%B8%8EWi-Fi%E5%90%8E%E5%8F%B0/">差分接入与数据检查</a>。</p>
 <h2 id="0127-uart">0.1.27 新增 UART 数据接口</h2>
-<p>上述默认参数建议针对原有 CAN 接法。需要使用 UART 时，配套 Windows QGC B12，在 **UART 数据接口（默认关闭）**显式开启 UART_ENABLE，并设置匹配的 UART_BAUD；原 build8 截图不包含此区域。移动端 TX 输出定位/定向，RX 接收 RTCM，完整接线与飞控协议见<a href="../%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位与差分</a>。</p>
+<p>上述默认参数建议针对原有 CAN 接法。需要使用 UART 时，配套 Windows QGC B12，在 <strong>UART 数据接口（默认关闭）</strong>显式开启 UART_ENABLE，并设置匹配的 UART_BAUD；原 build8 截图不包含此区域。移动端 TX 输出定位/定向，RX 接收 RTCM，完整接线与飞控协议见<a href="../%E4%B8%B2%E5%8F%A3%E5%AE%9A%E4%BD%8D%E4%B8%8E%E5%B7%AE%E5%88%86/">串口定位与差分</a>。</p>
 <p>升级入口位于 <strong>RTK USB 固件升级</strong>，支持内置和自定义应用镜像，操作见<a href="../../RTK%E9%80%9A%E7%94%A8/QGC%E5%9B%BA%E4%BB%B6%E5%8D%87%E7%BA%A7/">QGC USB 固件升级</a>。</p>
               
             </div>

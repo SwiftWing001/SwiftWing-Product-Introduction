@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="../../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
         <link href="../../stylesheets/rtk.css" rel="stylesheet" />
+        <link href="../../stylesheets/p2.css" rel="stylesheet" />
     
       <script>
         // Current page data
@@ -140,15 +141,15 @@
                 </li>
     </ul>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" >迅翼 P2无人机分电板</a>
+                  <li class="toctree-l1"><a class="reference internal" >迅翼 P2 无人机分电板</a>
     <ul>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">概述</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/0_P2%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%88%86%E7%94%B5%E6%9D%BF/">产品与规格</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">使用说明</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E/">安装与接线</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">配置指南（AP）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88AP%EF%BC%89/">ArduPilot 配置</a>
                 </li>
-                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">配置指南（PX4）</a>
+                <li class="toctree-l2"><a class="reference internal" href="../../%E5%88%86%E7%94%B5%E6%9D%BF/P2%E5%88%86%E7%94%B5%E6%9D%BF/%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97%EF%BC%88PX4%EF%BC%89/">PX4 配置</a>
                 </li>
     </ul>
                   </li>
@@ -373,8 +374,8 @@
 </table>
 <p>以第一个 GPS 实例、115200 波特率为例，继续完成串口分配：</p>
 <ol>
-<li>**PX4：**将 <code>GPS_1_CONFIG</code> 选择为实际接线端口。若接物理 GPS1，设置 <code>SER_GPS1_BAUD=115200</code>；若使用其它端口，选择那个端口对应的波特率参数。再按表设置 <code>GPS_1_PROTOCOL=6</code>。<a href="https://docs.px4.io/v1.17/en/gps_compass/index">PX4 v1.17 串口 GNSS 配置</a></li>
-<li>**ArduPilot：**查明实际接口对应的 <code>SERIALx</code>，设 <code>SERIALx_PROTOCOL=5</code>（GPS）、<code>SERIALx_BAUD=115</code>（表示 115200），并按表设 <code>GPS1_TYPE=5</code>。需要 230400 时 <code>SERIALx_BAUD</code> 的枚举值为 <code>230</code>，不要混淆枚举值与实际波特率；<code>x</code> 不是固定等于 3，按飞控端口映射确定。<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/libraries/AP_SerialManager/AP_SerialManager.cpp">Copter 4.6.3 串口参数定义</a></li>
+<li><strong>PX4：</strong>将 <code>GPS_1_CONFIG</code> 选择为实际接线端口。若接物理 GPS1，设置 <code>SER_GPS1_BAUD=115200</code>；若使用其它端口，选择那个端口对应的波特率参数。再按表设置 <code>GPS_1_PROTOCOL=6</code>。<a href="https://docs.px4.io/v1.17/en/gps_compass/index">PX4 v1.17 串口 GNSS 配置</a></li>
+<li><strong>ArduPilot：</strong>查明实际接口对应的 <code>SERIALx</code>，设 <code>SERIALx_PROTOCOL=5</code>（GPS）、<code>SERIALx_BAUD=115</code>（表示 115200），并按表设 <code>GPS1_TYPE=5</code>。需要 230400 时 <code>SERIALx_BAUD</code> 的枚举值为 <code>230</code>，不要混淆枚举值与实际波特率；<code>x</code> 不是固定等于 3，按飞控端口映射确定。<a href="https://github.com/ArduPilot/ardupilot/blob/Copter-4.6.3/libraries/AP_SerialManager/AP_SerialManager.cpp">Copter 4.6.3 串口参数定义</a></li>
 <li>核对端口未被其它功能占用，UART 两端实际波特率一致，保存后按飞控提示重启、读回。若由飞控发送差分，还须确认地面站注入及该 GNSS 实例的串口 RTCM 转发实际生效。</li>
 </ol>
 <p>其他 GPS 实例使用该实例的参数；其他固件版本或裁剪配置需单独验证，不能据此表视为已兼容。</p>
@@ -413,11 +414,11 @@
 <p>双天线航向失效时停止输出 HDT，不以旧航向保持有效。无解、UTC 无效或速度缺失时输出 RMC 无效状态与 GGA quality 0，不伪造零速度。HDT 本身不携带航向精度，飞控按自己的 NMEA 规则处理。</p>
 <h2 id="5">5. 逐段检查数据</h2>
 <ol>
-<li>**确认串口已启用：**通过 USB/局域网读取设备状态；API <code>get_status</code> 中的 <code>uart_data_enabled</code> 应为真，<code>uart_baud</code> 应与对端一致。</li>
-<li>**确认导航已发送：**观察 <code>uart_tx_frames</code>、<code>uart_tx_bytes</code> 的增量；移动端的 TX 帧数指完整导航组，不是单条 NMEA 语句数。再从飞控确认所选 GPS 实例的位置和速度持续更新。</li>
-<li>**确认差分已进入：**观察 <code>uart_rx_bytes</code> 和 <code>uart_rx_frames</code>；前者仅说明收到字节，后者是进入差分处理的 CRC 正确帧计数，仍可能包含随后去重或丢弃的帧。</li>
+<li><strong>确认串口已启用：</strong>通过 USB/局域网读取设备状态；API <code>get_status</code> 中的 <code>uart_data_enabled</code> 应为真，<code>uart_baud</code> 应与对端一致。</li>
+<li><strong>确认导航已发送：</strong>观察 <code>uart_tx_frames</code>、<code>uart_tx_bytes</code> 的增量；移动端的 TX 帧数指完整导航组，不是单条 NMEA 语句数。再从飞控确认所选 GPS 实例的位置和速度持续更新。</li>
+<li><strong>确认差分已进入：</strong>观察 <code>uart_rx_bytes</code> 和 <code>uart_rx_frames</code>；前者仅说明收到字节，后者是进入差分处理的 CRC 正确帧计数，仍可能包含随后去重或丢弃的帧。</li>
 <li><strong>检查异常：</strong><code>uart_rx_crc_errors</code> 增长时先核对波特率、接线和数据来源；<code>uart_rx_dropped</code> / <code>uart_tx_dropped</code> 表示接收/发送丢弃。<code>uart_rx_duplicates</code> 表示与 CAN 入口重复的相同帧被去重，不等同于串口损坏。</li>
-<li>**分别确认结果：**收到 RTCM 不等于 RTK Fixed；导航被飞控接收也不等于已用于融合。继续检查定位解状态、差分新鲜度、有效航向及飞控估计器状态，再开展无桨地面验证。</li>
+<li><strong>分别确认结果：</strong>收到 RTCM 不等于 RTK Fixed；导航被飞控接收也不等于已用于融合。继续检查定位解状态、差分新鲜度、有效航向及飞控估计器状态，再开展无桨地面验证。</li>
 </ol>
 <p>CAN 与 UART 可各自接收差分，跨接口的相同 RTCM 帧会进行短窗口去重。排障时先明确差分来源和接线，再看各入口计数；不要只凭计数增长或两个显示角度接近判断已完成定位、航向或飞行验收。</p>
               
