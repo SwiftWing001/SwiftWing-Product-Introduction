@@ -1,53 +1,49 @@
-# P2 分电板配置指南（PX4）
-## 飞控参数配置
-### 启用电压电流检测(CAN)
+# P2 接入 PX4
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 短接S2焊盘需修改</strong><br>
-</div>
+<div class="p2-guide"></div>
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 电流计仅支持经典 CAN，不支持 CAN FD 模式</strong><br>
-</div>
+先按[安装与接线](使用说明.md)检查 S2。**短接 S2 使用 DroneCAN，断开 S2 使用 I²C**。若不确定飞控固件是否包含 INA228 驱动，建议使用 DroneCAN。
 
-* 启用电压电流检测需设置控制器参数。将控制器连接至 QGroundControl（QGC）地面站，在全部参数表中设置以下参数，写入后重启控制器：
+## DroneCAN 接入
 
-![1787470396833](image/配置指南（PX4）/1787470396833.png)
+确认 P2 红灯常亮，飞控端口使用经典 CAN。P2 不支持 CAN FD。将飞控连接至 QGroundControl（QGC），打开「飞行器设置 → 参数」。
 
-![1787470352320](image/配置指南（PX4）/1787470352320.png)
+### 1. 启用 CAN 和电池数据订阅
 
-```
-UAVCAN_ENABLE 设置为“Sensor Automatic Config”（传感器自动配置）
-UAVCAN_SUB_BAT 设置为“Raw data”（原始数据）
-```
+在飞控参数中依次搜索下列两项。保存后重启飞控，再重新连接 QGC。
 
-### 启用电压电流检测(IIC)
+| 飞控参数 | 选择项 |
+| --- | --- |
+| `UAVCAN_ENABLE` | Sensors Automatic Config（传感器自动配置） |
+| `UAVCAN_SUB_BAT` | Raw data（原始电池数据） |
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 未短接S2焊盘需修改</strong><br>
-</div>
+![QGC 中的 UAVCAN_ENABLE 传感器自动配置](image/配置指南（PX4）/1787470396833.png)
 
-* PX4官方暂不支持 如果有需求 联系飞控厂家技术编译添加INA228驱动的固件
+![QGC 中的 UAVCAN_SUB_BAT 原始数据订阅](image/配置指南（PX4）/1787470352320.png)
 
-```
-SENS_EN_INA228 设置为 Enabled（启用）
-```
-## 分电板参数配置
-### 修改电池参数（CAN）
+### 2. 在 P2 组件中设置电池参数
 
-P2 支持 4–6S 电池，电流计默认按 6S 配置。使用 4S 或 5S 电池时，将分电板的 `BATT_SERIAL_NUM` 分别设为 `4` 或 `5`。
+在 QGC 参数列表中展开 **Component + 编号**。重启后编号可能变化，请通过设备信息和下方两个参数确认选中的是 P2。
 
-1. 打开QGC参数配置页面
-2. 下滑找到”Component+编号“选项卡，点击进入（每次飞控重启后编号会改变）
-3. 修改所需参数并保存
+| P2 组件参数 | 如何填写 |
+| --- | --- |
+| `BATT_SERIAL_NUM` | 默认按 6S 配置。使用 4S、5S、6S 时分别填 4、5、6 |
+| `BATT_CAPACITY` | 电池标称容量，单位 mAh。例如 10 Ah 填 10000 |
 
-<div style="background-color: #ffcccc; color: red; margin: 10px 0; padding: 15px;border: 1px solid #ebccd1; border-radius: 20px ;">
-  <strong>注意： 每次飞控重启后编号会改变，同时在"Component"下能够找到“BATT”参数，即为CAN分电板设备参数</strong><br>    
-</div>
+![QGC 组件列表中的 P2 电池参数](image/配置指南（PX4）/1787472412365.png)
 
-![1787472412365](image/配置指南（PX4）/1787472412365.png)
+保存后重新读取，确认串数和容量与电池标签一致。
 
-```
-BATT_CAPACITY=电池容量（单位：mAh）
-BATT_SERIAL_NUM=电池节数
-```
+## I²C 接入
+
+此路径要求飞控固件包含 INA228 驱动。断电后断开 S2，按[接口线序](使用说明.md)连接 I²C，确认飞控供电正常。
+
+在 QGC 中搜索 `SENS_EN_INA228`。若固件提供该项，设为 **Enabled**，保存并重启。若找不到该项，请向飞控厂商确认固件支持情况，或断电后改用 DroneCAN。I²C 模式无需设置上面的 CAN 订阅和组件参数。
+
+## 检查读数
+
+1. 在 QGC 飞行界面查看电池电压，与万用表在电池端测得的电压对照。
+2. 保持电机停转，开启一台由 P2 供电的外设，观察电流变化。
+3. 若 CAN 模式下无读数，先检查 P2 节点是否出现。没有节点时核对 S2、红灯和 CAN 线序。已有节点时复查电池订阅选项，并确认飞控已经重启。
+
+不同固件可用的参数有所差异，详见 [PX4 参数参考](https://docs.px4.io/main/en/advanced_config/parameter_reference)。
